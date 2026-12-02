@@ -88,3 +88,6 @@ grafana.ini:
 envFromSecret: grafana-oidc-credentials
 podAnnotations:
   secret.reloader.stakater.com/reload: grafana-oidc-credentials
+
+deploymentStrategy:
+  type: Recreate
