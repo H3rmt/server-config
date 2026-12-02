@@ -1,10 +1,10 @@
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
 metadata:
-  name: openwebui-users
+  name: openwebui-admin
   namespace: pocket-id
 spec:
-  friendlyName: "Open WebUI Users"
+  friendlyName: "Open WebUI Admins"
   users:
     userRefs:
       - name: admin
