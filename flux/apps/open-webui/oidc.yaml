@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://github.com/aclerici38/pocket-id-operator/releases/latest/download/pocketidoidcclient_v1alpha1.json
+
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: open-webui
+  namespace: open-webui
+spec:
+  description: "Open WebUI (AI Chat)"
+  clientID: open-webui
+  launchUrl: https://chat.ai.h3rmt.dev
+  callbackUrls:
+    - "https://chat.ai.h3rmt.dev/oauth/oidc/callback"
+  logoutCallbackUrls:
+    - "https://chat.ai.h3rmt.dev/"
+  pkceEnabled: true
+  allowedUserGroups:
+    - name: openwebui-users
+      namespace: pocket-id
+  secret:
+    enabled: true
+    keys:
+      # key names match the env vars Open WebUI reads, consumed via envFrom
+      clientID: OAUTH_CLIENT_ID
+      clientSecret: OAUTH_CLIENT_SECRET
+      discoveryUrl: OPENID_PROVIDER_URL
+  clientSecretRotation:
+    enabled: true
+    interval: "720h"  # rotate after 30 days
+    window:
+      opens: "0 3 * * *"  # cron (local TZ): 3am daily
+      closesAfter: "3h"

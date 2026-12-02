@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-webui
+  namespace: open-webui
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: open-webui
+  template:
+    metadata:
+      labels:
+        app: open-webui
+      annotations:
+        secret.reloader.stakater.com/reload: "open-webui,open-webui-oidc-credentials"
+    spec:
+      containers:
+        - name: open-webui
+          image: ghcr.io/open-webui/open-webui:v0.13.5@sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: TZ
+              value: "Europe/Berlin"
+            - name: WEBUI_URL
+              value: "https://chat.ai.h3rmt.dev"
+            # model backend: OpenRouter (OpenAI-compatible)
+            - name: ENABLE_OLLAMA_API
+              value: "false"
+            - name: ENABLE_OPENAI_API
+              value: "true"
+            - name: OPENAI_API_BASE_URL
+              value: "https://openrouter.ai/api/v1"
+            # SSO via pocket-id, credentials from open-webui-oidc-credentials
+            - name: ENABLE_OAUTH_SIGNUP
+              value: "true"
+            - name: ENABLE_OAUTH_PERSISTENT_CONFIG
+              value: "false"
+            - name: OAUTH_PROVIDER_NAME
+              value: "H3rmt Auth"
+            - name: OAUTH_SCOPES
+              value: "openid email profile groups"
+            - name: OAUTH_CODE_CHALLENGE_METHOD
+              value: "S256"
+            # mirror pocket-id groups into Open WebUI groups
+            - name: ENABLE_OAUTH_GROUP_MANAGEMENT
+              value: "true"
+            - name: OAUTH_GROUP_CLAIM
+              value: "groups"
+            - name: OAUTH_ADMIN_ROLES
+              value: openwebui-admin
+            - name: OAUTH_ALLOWED_ROLES
+              value: openwebui-users,openwebui-admin
+            # don't leave new SSO users pending for admin approval
+            - name: DEFAULT_USER_ROLE
+              value: "user"
+          envFrom:
+            - secretRef:
+                name: open-webui-oidc-credentials # operator-managed: OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET, OPENID_PROVIDER_URL
+            - secretRef:
+                name: open-webui # sops: WEBUI_SECRET_KEY, OPENAI_API_KEY
+          volumeMounts:
+            - name: data
+              mountPath: /app/backend/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: open-webui-data-longhorn-3

@@ -6,3 +6,4 @@ resources:
   - monitoring
   - home-assistant
   - renovate
+  - open-webui
