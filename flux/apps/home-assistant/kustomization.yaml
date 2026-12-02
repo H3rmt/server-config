@@ -6,5 +6,5 @@ resources:
   - thread-matter
   - mqtt
   - whisper
-  - piper
+  # - piper
   - music-assistant
