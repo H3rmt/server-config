@@ -53,8 +53,6 @@ spec:
               value: "groups"
             - name: OAUTH_ADMIN_ROLES
               value: openwebui-admin
-            - name: OAUTH_ALLOWED_ROLES
-              value: openwebui-users,openwebui-admin
             # don't leave new SSO users pending for admin approval
             - name: DEFAULT_USER_ROLE
               value: "user"
