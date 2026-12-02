@@ -17,6 +17,8 @@ spec:
   allowedUserGroups:
     - name: openwebui-users
       namespace: pocket-id
+    - name: openwebui-admin
+      namespace: pocket-id
   secret:
     enabled: true
     keys:
