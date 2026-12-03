@@ -1,9 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - echo
-  - pocket-id
-  - monitoring
-  - home-assistant
-  - renovate
+  - namespace.yaml
   - open-webui
+  - searxng

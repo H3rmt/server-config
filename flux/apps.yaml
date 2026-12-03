@@ -1,10 +1,10 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps
+  name: echo
   namespace: flux-system
 spec:
-  path: ./flux/apps
+  path: ./flux/apps/echo
   interval: 2m
   retryInterval: 1m
   timeout: 5m
@@ -14,7 +14,160 @@ spec:
     kind: GitRepository
     name: flux-system
   dependsOn:
-    - name: infrastructure
+    - name: infrastructure-config
+  decryption:
+    provider: sops
+    secretRef:
+      # gets manually created once
+      name: sops-age
+
+---
+
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: pocket-id
+  namespace: flux-system
+spec:
+  path: ./flux/apps/pocket-id
+  interval: 2m
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  dependsOn:
+    - name: infrastructure-config
+  decryption:
+    provider: sops
+    secretRef:
+      # gets manually created once
+      name: sops-age
+
+---
+
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: monitoring
+  namespace: flux-system
+spec:
+  path: ./flux/apps/monitoring
+  interval: 2m
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  dependsOn:
+    - name: infrastructure-config
+  decryption:
+    provider: sops
+    secretRef:
+      # gets manually created once
+      name: sops-age
+
+---
+
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: home-assistant
+  namespace: flux-system
+spec:
+  path: ./flux/apps/home-assistant
+  interval: 2m
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  dependsOn:
+    - name: infrastructure-config
+  decryption:
+    provider: sops
+    secretRef:
+      # gets manually created once
+      name: sops-age
+
+---
+
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: renovate
+  namespace: flux-system
+spec:
+  path: ./flux/apps/renovate
+  interval: 2m
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  dependsOn:
+    - name: infrastructure-config
+  decryption:
+    provider: sops
+    secretRef:
+      # gets manually created once
+      name: sops-age
+
+---
+
+# Retain the original Open WebUI PVC in its old namespace; the workload now lives under ai.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: open-webui
+  namespace: flux-system
+spec:
+  path: ./flux/apps/open-webui
+  interval: 2m
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  dependsOn:
+    - name: infrastructure-config
+  decryption:
+    provider: sops
+    secretRef:
+      # gets manually created once
+      name: sops-age
+
+---
+
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ai
+  namespace: flux-system
+spec:
+  path: ./flux/apps/ai
+  interval: 2m
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  dependsOn:
+    - name: infrastructure-config
+    - name: pocket-id
+    - name: open-webui
   decryption:
     provider: sops
     secretRef:
