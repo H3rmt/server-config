@@ -1,5 +1,7 @@
 # PostgreSQL backups to OVH Object Storage
 
+For a complete disaster-recovery procedure, see [RECOVERY.md](RECOVERY.md).
+
 CloudNativePG's Barman Cloud plugin archives WAL continuously and takes daily
 full backups, with a 30-day recovery window. The default WAL archive timeout is
 five minutes. An initial full backup is requested immediately.

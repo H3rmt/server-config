@@ -3,6 +3,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: otbr-data-longhorn
   namespace: home-assistant
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
   labels:
     recurring-job.longhorn.io/source: enabled
     recurring-job-group.longhorn.io/long-retention: enabled
@@ -21,6 +23,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: matter-data-longhorn
   namespace: home-assistant
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
   labels:
     recurring-job.longhorn.io/source: enabled
     recurring-job-group.longhorn.io/long-retention: enabled

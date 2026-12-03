@@ -6,6 +6,8 @@ metadata:
   labels:
     recurring-job.longhorn.io/source: enabled
     recurring-job-group.longhorn.io/long-retention: enabled
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   accessModes:
     - ReadWriteOnce

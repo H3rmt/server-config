@@ -23,6 +23,9 @@ route:
 
 persistence:
   enabled: true
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+    helm.sh/resource-policy: keep
   accessModes:
     - ReadWriteOnce
   size: 2Gi

@@ -3,6 +3,8 @@ kind: VMSingle
 metadata:
   name: main
   namespace: monitoring
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   retentionPeriod: 1y
   storage:

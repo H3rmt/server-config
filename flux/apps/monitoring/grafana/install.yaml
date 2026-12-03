@@ -16,6 +16,8 @@ kind: HelmRelease
 metadata:
   name: grafana
   namespace: monitoring
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   interval: 2m
   chartRef:

@@ -1,10 +1,22 @@
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
+  name: local-path
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+
+---
+
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
   name: longhorn-3
 provisioner: driver.longhorn.io
 allowVolumeExpansion: true
-reclaimPolicy: Delete
+reclaimPolicy: Retain
 volumeBindingMode: Immediate
 parameters:
   backupTargetName: default
@@ -26,7 +38,7 @@ metadata:
   name: longhorn
 provisioner: driver.longhorn.io
 allowVolumeExpansion: true
-reclaimPolicy: Delete
+reclaimPolicy: Retain
 volumeBindingMode: Immediate
 parameters:
   backupTargetName: default
@@ -39,3 +51,16 @@ parameters:
   staleReplicaTimeout: "30"
   unmapMarkSnapChainRemoved: ignored
   backupBlockSize: 2Mi
+
+---
+
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-static
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+parameters:
+  staleReplicaTimeout: "30"
