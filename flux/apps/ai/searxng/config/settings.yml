@@ -1,0 +1,24 @@
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "SearXNG"
+  enable_metrics: true
+  open_metrics: ''
+
+search:
+  # Filter results. 0: None, 1: Moderate, 2: Strict
+  safe_search: 0
+  autocomplete_min: 5
+  autocomplete: 'google'
+  formats:
+    - html
+    - json
+
+server:
+  # Replaced by the SEARXNG_SECRET environment variable.
+  secret_key: ""
+  # This instance is cluster-internal; no public-instance limiter/Valkey needed.
+  limiter: false
+  public_instance: false
+  http_protocol_version: "1.1"

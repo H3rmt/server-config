@@ -13,12 +13,11 @@ spec:
       labels:
         app: searxng
       annotations:
-        configmap.reloader.stakater.com/reload: "searxng-config"
-        secret.reloader.stakater.com/reload: "searxng"
+        reloader.stakater.com/auto: "true"
     spec:
       containers:
         - name: searxng
-          image: docker.io/searxng/searxng:2026.12.1-6438ff578@sha256:4ae2c5ca7ef03e1f8f472464d26dd176d2cf41976238d1cabe15744d43ac19ac
+          image: ghcr.io/searxng/searxng:2026.12.3-44427d4a8
           ports:
             - name: http
               containerPort: 8080
@@ -28,25 +27,30 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: searxng
-                  key: SEARXNG_SECRET
+                  key: secret
           volumeMounts:
             - name: config
               mountPath: /etc/searxng/settings.yml
               subPath: settings.yml
               readOnly: true
-          readinessProbe:
-            httpGet:
-              path: /healthz
-              port: http
-            periodSeconds: 10
-            timeoutSeconds: 3
-          livenessProbe:
-            httpGet:
-              path: /healthz
-              port: http
-            periodSeconds: 30
-            timeoutSeconds: 3
+            - name: cache
+              mountPath: /var/cache/searxng
+          # readinessProbe:
+          #   httpGet:
+          #     path: /healthz
+          #     port: http
+          #   periodSeconds: 10
+          #   timeoutSeconds: 3
+          # livenessProbe:
+          #   httpGet:
+          #     path: /healthz
+          #     port: http
+          #   periodSeconds: 30
+          #   timeoutSeconds: 3
       volumes:
         - name: config
           configMap:
             name: searxng-config
+        - name: cache
+          emptyDir:
+            sizeLimit: 500Mi
