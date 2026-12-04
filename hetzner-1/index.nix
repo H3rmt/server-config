@@ -17,17 +17,17 @@
     rejectPackets = true;
     interfaces."eth0" = {
       allowedTCPPorts = [
-        80   # Traefik HTTP
-        443  # Traefik HTTPS/WebSocket
-        6443  # k3s: required so that pods can reach the API server (running on port 6443 by default)
-        2379  # k3s, etcd clients: required if using a "High Availability Embedded etcd" configuration
-        2380  # k3s, etcd peers: required if using a "High Availability Embedded etcd" configuration
+        80 # Traefik HTTP
+        443 # Traefik HTTPS/WebSocket
+        6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
+        2379 # k3s, etcd clients: required if using a "High Availability Embedded etcd" configuration
+        2380 # k3s, etcd peers: required if using a "High Availability Embedded etcd" configuration
       ];
       allowedUDPPorts = [
-        443  # Traefik HTTP/3
+        443 # Traefik HTTP/3
         51820 # k3s, flannel-wg (wireguard-native): required so NATed nodes (home-2) can establish the tunnel
         51821 # k3s, flannel-wg-v6
-        8472  # k3s, flannel: required if using multi-node for inter-node networking
+        8472 # k3s, flannel: required if using multi-node for inter-node networking
       ];
     };
     trustedInterfaces = [
@@ -44,7 +44,10 @@
     tokenFile = config.age.secrets.k3s.path;
     role = "server";
     nodeName = "${config.networking.hostName}.${config.networking.domain}";
-    nodeLabel = ["location=germany" "size=small"];
+    nodeLabel = [
+      "location=germany"
+      "size=small"
+    ];
     clusterInit = false;
     serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
@@ -55,7 +58,9 @@
       "--cluster-cidr=10.42.0.0/16,fd42:42::/56"
       "--service-cidr=10.43.0.0/16,fd42:43::/112"
       "--tls-san=k3s.h3rmt.dev"
-      "--node-external-ip=${config.custom.server."hetzner-1".public-ip-v4},${config.custom.server."hetzner-1".public-ip-v6}"
+      "--node-external-ip=${config.custom.server."hetzner-1".public-ip-v4},${
+        config.custom.server."hetzner-1".public-ip-v6
+      }"
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];
   };

@@ -16,11 +16,11 @@
       "net.ipv6.conf.all.accept_ra_rt_info_max_plen" = 64;
     };
     # loader = {
-      # grub = {
-        # enable = true;
-        # efiSupport = false;
-        # device = "/dev/sda";
-      # };
+    # grub = {
+    # enable = true;
+    # efiSupport = false;
+    # device = "/dev/sda";
+    # };
     # };
     # UEFI boot setup for this host.
     loader.systemd-boot.enable = true;
@@ -29,9 +29,21 @@
     zfs.extraPools = [ "tank" ];
 
     # Keep explicit because this host mounts ZFS datasets.
-    supportedFilesystems = [ "zfs" "nfs" ];
-    kernelModules = [ "nvme_fabrics" "nvme_tcp" "iscsi_tcp" ];
-    kernelParams = [ "boot.shell_on_fail" "nvme_core.multipath=Y" "hugepagesz=2M" "hugepages=1024" ];
+    supportedFilesystems = [
+      "zfs"
+      "nfs"
+    ];
+    kernelModules = [
+      "nvme_fabrics"
+      "nvme_tcp"
+      "iscsi_tcp"
+    ];
+    kernelParams = [
+      "boot.shell_on_fail"
+      "nvme_core.multipath=Y"
+      "hugepagesz=2M"
+      "hugepages=1024"
+    ];
 
     # Minimal storage/USB modules required early during boot.
     initrd.availableKernelModules = [
@@ -44,7 +56,7 @@
 
     # Nvidia
     # initrd.kernelModules = [ "nvidia" "i915" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-    initrd.kernelModules = [];
+    initrd.kernelModules = [ ];
 
     # Run ARM containers/builds via binfmt on x86_64.
     binfmt.emulatedSystems = [
@@ -54,7 +66,7 @@
   };
 
   hardware.cpu.intel.updateMicrocode = true;
-  
+
   age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHeAjxCzY56TNLs3oRpAFDrtAhMXdKEAAZTTeBD4p9y8";
 
   fileSystems."/" = {
@@ -74,10 +86,12 @@
     fsType = "ext4";
   };
 
-  swapDevices = [{
-    device = "/.swapfile";
-    size = 8 * 1024; # 8GB
-  }];
+  swapDevices = [
+    {
+      device = "/.swapfile";
+      size = 8 * 1024; # 8GB
+    }
+  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

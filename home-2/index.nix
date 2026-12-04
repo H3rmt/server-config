@@ -29,8 +29,8 @@ in
     interfaces."eth0" = {
       allowedTCPPorts = [ ];
       allowedUDPPorts = [
-        5353  # mDNS
-        9522  # SMA Speedwire
+        5353 # mDNS
+        9522 # SMA Speedwire
       ];
     };
     trustedInterfaces = [
@@ -48,9 +48,11 @@ in
     isNormalUser = true;
     description = "btop console display";
     hashedPassword = "!";
-    shell = (pkgs.writeShellScriptBin "btop-login" ''exec ${pkgs.btop-cuda}/bin/btop --config ${btopConfig}'') // {
-      shellPath = "/bin/btop-login";
-    };
+    shell =
+      (pkgs.writeShellScriptBin "btop-login" "exec ${pkgs.btop-cuda}/bin/btop --config ${btopConfig}")
+      // {
+        shellPath = "/bin/btop-login";
+      };
   };
   services.getty.autologinUser = "btop";
 
@@ -59,7 +61,12 @@ in
     tokenFile = config.age.secrets.k3s.path;
     role = "agent";
     nodeName = "${config.networking.hostName}.${config.networking.domain}";
-    nodeLabel = ["nvidia.com/gpu.present=true" "thread-usb=1" "location=home" "size=large"];
+    nodeLabel = [
+      "nvidia.com/gpu.present=true"
+      "thread-usb=1"
+      "location=home"
+      "size=large"
+    ];
     clusterInit = false;
     serverAddr = "https://k3s.h3rmt.dev:6443";
   };
@@ -69,7 +76,7 @@ in
   # NVIDIA
   services.xserver = {
     enable = false;
-    videoDrivers = ["nvidia"];
+    videoDrivers = [ "nvidia" ];
   };
   hardware.graphics.enable = true;
   hardware.nvidia = {
