@@ -1,4 +1,7 @@
 { ... }:
 {
-  age.secrets.zfs-key.rekeyFile = ./secrets/zfs-key.age;
+  sops.secrets.zfs-key = {
+    sopsFile = ./secrets/nixos.yaml;
+    key = "zfs-key";
+  };
 }

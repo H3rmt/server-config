@@ -100,7 +100,7 @@ in
 
   users.users.root = {
     openssh.authorizedKeys.keys = [ config.custom.my-public-key ];
-    hashedPasswordFile = config.age.secrets.root-pass.path;
+    hashedPasswordFile = config.sops.secrets.root-pass.path;
     isSystemUser = true;
   };
 

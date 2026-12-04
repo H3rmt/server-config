@@ -1,16 +1,17 @@
-{ config, ... }:
+{ ... }:
 {
-  age.rekey = {
-    masterIdentities = [
-      {
-        pubkey = "age1r2zyl6zznw44lzurjpvt9mhzmnsg70494x6ga7vlw24rvuq5hpwq09r6p7";
-        identity = ./secrets/privkey.age;
-      }
-    ];
-    storageMode = "local";
-    localStorageDir = ./. + "/secrets/rekey/${config.networking.hostName}";
+  sops.defaultSopsFile = ./secrets/nixos.yaml;
+  # on remote machine
+  sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  # on dev machine
+  sops.age.keyFile = "./age.key"
+
+  sops.secrets.k3s-token = {
+    key = "k3s-token";
   };
 
-  age.secrets.k3s.rekeyFile = ./secrets/k3s_token.age;
-  age.secrets.root-pass.rekeyFile = ./secrets/root_pass.age;
+  sops.secrets.root-pass = {
+    key = "root-pass";
+    neededForUsers = true;
+  };
 }

@@ -79,13 +79,13 @@ Explanation:
 
 ## 4. Create the encrypted dataset
 
-This expects a passphrase key file at `/run/agenix/garage-zfs-key`.
+This expects the `zfs-key` SOPS secret at `/run/secrets/zfs-key`.
 
 ```bash
 zfs create \
   -o encryption=aes-256-gcm \
   -o keyformat=passphrase \
-  -o keylocation=file:///run/agenix/zfs-key \
+  -o keylocation=file:///run/secrets/zfs-key \
   -o mountpoint=/mnt/tank \
   tank/garage
 ```
@@ -95,7 +95,7 @@ For Longhorn (must have ext4)
 zfs create -V \
   -o encryption=aes-256-gcm \
   -o keyformat=passphrase \
-  -o keylocation=file:///run/agenix/zfs-key \
+  -o keylocation=file:///run/secrets/zfs-key \
   tank/longhorn
 mkfs.ext4 /dev/zvol/tank/longhorn
 ```
@@ -105,7 +105,7 @@ Check the result:
 ```bash
 zpool status
 zfs list
-zfs get encryption,keyformat,keylocation,mountpoint tank/garage
+zfs get encryption,keyformat,keylocation,mountpoint tank/longhorn
 ```
 
 ## 5. Export before moving the disks
@@ -211,7 +211,7 @@ zpool create \
 zfs create \
   -o encryption=aes-256-gcm \
   -o keyformat=passphrase \
-  -o keylocation=file:///run/agenix/garage-zfs-key \
+  -o keylocation=file:///run/secrets/zfs-key \
   -o mountpoint=legacy \
   tank/garage
 

@@ -1,4 +1,10 @@
 creation_rules:
+  # NixOS secrets: decryptable by the target hosts and the external admin
+  # identity. Do not add the Flux controller key here.
+  - path_regex: ^secrets/nixos\.enc\.yaml$ # my, home-2, ovh-1, hetzner-1
+    age: "age14yxr0fv2uhfnaglt2eqkqk8uyn0quyv5yc290nf5ak2r77chv9lqgz0tt5,age1k2d4669dj7r8cscf8pv2c6j6zdh07el2ktfjqclzq0st3m93l3cqn83k7g,age1wrn8hs0mwmj0hr2qwjamrn7fm0l8dezhjqjz3ddm9x64n5l5d5wsad7a7e,age1tf6xjljuhvugsj7l558ym7kjd7udl54hv97kwlemxpvsj0e57qjsusyk57"
+  - path_regex: ^home-2/secrets/nixos\.enc\.yaml$ # my, home-2
+    age: "age14yxr0fv2uhfnaglt2eqkqk8uyn0quyv5yc290nf5ak2r77chv9lqgz0tt5,age1k2d4669dj7r8cscf8pv2c6j6zdh07el2ktfjqclzq0st3m93l3cqn83k7g"
   - path_regex: .*\.yaml$
     encrypted_regex: '^(data|stringData)$'
     age: age1agyztcavhvlahvm0tau5xfzzje66cygw6czvtheysmjacx4updtqgcl8q9

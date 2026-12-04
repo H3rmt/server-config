@@ -6,28 +6,19 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    agenix-rekey = {
-      url = "github:oddlama/agenix-rekey";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
   outputs =
     inputs@{
-      self,
       nixpkgs,
       flake-parts,
-      agenix,
-      agenix-rekey,
+      sops-nix,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [
-        inputs.agenix-rekey.flakeModule
-      ];
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -35,18 +26,18 @@
       perSystem =
         {
           pkgs,
-          config,
           system,
           ...
         }:
         {
           formatter = pkgs.nixfmt-tree;
           devShells.default = pkgs.mkShell {
-            nativeBuildInputs = [ config.agenix-rekey.package ];
             packages = with pkgs; [
+              age
               fzf
               k9s
               micro
+              sops
               wireguard-tools
               smartmontools
               yamllint
@@ -63,8 +54,7 @@
               ./secrets.nix
               ./base.nix
               ./ovh-1/index.nix
-              agenix.nixosModules.default
-              agenix-rekey.nixosModules.default
+              sops-nix.nixosModules.sops
             ];
           };
           home-2 = nixpkgs.lib.nixosSystem {
@@ -75,8 +65,7 @@
               ./secrets.nix
               ./base.nix
               ./home-2/index.nix
-              agenix.nixosModules.default
-              agenix-rekey.nixosModules.default
+              sops-nix.nixosModules.sops
             ];
           };
           hetzner-1 = nixpkgs.lib.nixosSystem {
@@ -87,8 +76,7 @@
               ./secrets.nix
               ./base.nix
               ./hetzner-1/index.nix
-              agenix.nixosModules.default
-              agenix-rekey.nixosModules.default
+              sops-nix.nixosModules.sops
             ];
           };
         };

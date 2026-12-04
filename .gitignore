@@ -1,4 +1,5 @@
 result
-k8s/test
-flux/age.key
 *.raw.yaml
+
+flux/age.key
+age.key

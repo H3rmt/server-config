@@ -65,7 +65,7 @@
 
   services.k3s = {
     enable = true;
-    tokenFile = config.age.secrets.k3s.path;
+    tokenFile = config.sops.secrets.k3s-token.path;
     role = "server";
     nodeName = "${config.networking.hostName}.${config.networking.domain}";
     nodeLabel = [
