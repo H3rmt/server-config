@@ -21,7 +21,7 @@ spec:
         location: "home"
       containers:
         - name: faster-whisper
-          image: lscr.io/linuxserver/faster-whisper:gpu-legacy@sha256:6fde7c1f76d94f0a89dc13d54d2c574878cd9e5510af4d13888b30a75e63247b
+          image: lscr.io/linuxserver/faster-whisper:gpu-legacy@sha256:7ee30a82404bb59dcf039a0a957c15d85872f859c95f65c06b2c86b846f0b205
           ports:
             - name: faster-whisper
               containerPort: 10300
