@@ -177,7 +177,7 @@ in
     nfs-utils
     iptables
     wireguard-tools
-    nvtopPackages.full
+    nvtop
     nvidia-container-toolkit
     openiscsi
     util-linux
