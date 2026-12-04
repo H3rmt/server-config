@@ -35,13 +35,6 @@ spec:
               value: "true"
             - name: OPENAI_API_BASE_URL
               value: "https://openrouter.ai/api/v1"
-            # Self-hosted web search via the internal SearXNG service.
-            - name: ENABLE_WEB_SEARCH
-              value: "true"
-            - name: WEB_SEARCH_ENGINE
-              value: "searxng"
-            - name: SEARXNG_QUERY_URL
-              value: "http://searxng.ai.svc.cluster.local:8080/search"
             # SSO via pocket-id, credentials from open-webui-oidc-credentials
             - name: ENABLE_OAUTH_SIGNUP
               value: "true"
