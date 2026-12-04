@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: searxng
+  namespace: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: searxng
+  template:
+    metadata:
+      labels:
+        app: searxng
+      annotations:
+        configmap.reloader.stakater.com/reload: "searxng-config"
+        secret.reloader.stakater.com/reload: "searxng"
+    spec:
+      containers:
+        - name: searxng
+          image: docker.io/searxng/searxng:2026.12.1-6438ff578@sha256:4ae2c5ca7ef03e1f8f472464d26dd176d2cf41976238d1cabe15744d43ac19ac
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: SEARXNG_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: searxng
+                  key: SEARXNG_SECRET
+          volumeMounts:
+            - name: config
+              mountPath: /etc/searxng/settings.yml
+              subPath: settings.yml
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 3
+      volumes:
+        - name: config
+          configMap:
+            name: searxng-config
