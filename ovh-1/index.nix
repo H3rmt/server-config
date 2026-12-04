@@ -90,4 +90,7 @@
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];
   };
+
+  # disable raid alerting via mail
+  systemd.services.mdmonitor.enable = false;
 }
