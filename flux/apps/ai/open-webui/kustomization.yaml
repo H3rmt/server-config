@@ -1,5 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  # Keep Open WebUI stopped until the old PVC has been copied into this new claim.
+  - secret.enc.yaml
   - pvc.yaml
+  - oidc.yaml
+  - deployment.yaml
+  - service.yaml
+  - route.yaml
