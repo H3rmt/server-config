@@ -1,7 +1,7 @@
 { ... }:
 {
   sops.secrets.zfs-key = {
-    sopsFile = ./secrets/nixos.yaml;
+    sopsFile = ./secrets/nixos.enc.yaml;
     key = "zfs-key";
   };
 }
