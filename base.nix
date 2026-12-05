@@ -98,6 +98,7 @@ in
   security.protectKernelImage = true;
   security.sudo.enable = false;
 
+  users.mutableUsers = true;
   users.users.root = {
     openssh.authorizedKeys.keys = [ config.custom.my-public-key ];
     hashedPasswordFile = config.sops.secrets.root-pass.path;
