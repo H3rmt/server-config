@@ -8,7 +8,7 @@ spec:
   secretRef: renovate-secret-config
   provider:
     name: github
-  image: ghcr.io/renovatebot/renovate:latest
+  image: ghcr.io/renovatebot/renovate:latest@sha256:f4c70585410bf5dde200c00985dd518991257dad21d55e455e071269a0fbe726
   parallelism: 3
   discoveryFilters:
     - "h3rmt/*"
