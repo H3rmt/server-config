@@ -23,10 +23,7 @@ helm uninstall flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-ope
 
 ```bash
 # doesnt have tcp route
-kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
-
-# has tcproute
-kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/experimental-install.yaml
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 ```
 
 ## Install Prometheus CRDS
