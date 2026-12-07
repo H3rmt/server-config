@@ -38,7 +38,7 @@ in
   services = {
     prometheus.exporters.smartctl = {
       enable = true;
-      listenAddress = "127.0.0.1";	
+      listenAddress = "0.0.0.0";
     };
     openssh = {
       enable = true;
