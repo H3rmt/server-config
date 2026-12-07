@@ -71,6 +71,8 @@ in
     serverAddr = "https://k3s.h3rmt.dev:6443";
   };
 
+  systemd.services.k3s.unitConfig.RequiresMountsFor = "/mnt/tank-longhorn";
+
   hardware.bluetooth.enable = true;
 
   # NVIDIA

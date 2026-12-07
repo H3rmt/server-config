@@ -82,6 +82,10 @@
   fileSystems."/mnt/tank-longhorn" = {
     device = "/dev/zvol/tank/longhorn";
     fsType = "ext4";
+    options = [
+      "nofail"
+      "x-systemd.device-timeout=45s"
+    ];
   };
 
   swapDevices = [
