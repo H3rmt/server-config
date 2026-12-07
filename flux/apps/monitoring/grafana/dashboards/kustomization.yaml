@@ -8,28 +8,35 @@ configMapGenerator:
   - name: grafana-dashboard-victoriametrics-operator
     namespace: monitoring
     files:
-      - victoriametrics-operator-dashboard.json
+      - out/victoriametrics-operator-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"
   - name: grafana-dashboard-traefik
     namespace: monitoring
     files:
-      - traefik-dashboard.json
+      - out/traefik-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"
   - name: grafana-dashboard-longhorn
     namespace: monitoring
     files:
-      - longhorn-dashboard.json
+      - out/longhorn-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"
   - name: grafana-dashboard-cloudnativepg
     namespace: monitoring
     files:
-      - cloudnativepg-dashboard.json
+      - out/cloudnativepg-dashboard.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+  - name: grafana-dashboard-smartctl
+    namespace: monitoring
+    files:
+      - out/smartctl-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"

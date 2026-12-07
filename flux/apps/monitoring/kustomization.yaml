@@ -6,5 +6,6 @@ resources:
   - instance.yaml
   - agent.yaml
   - postgres-monitoring.yaml
+  - smartctl-scrape.yaml
   - grafana
   - vm-datasource.yaml
