@@ -331,7 +331,7 @@
           "format": "time_series",
           "instant": true,
           "interval": "",
-          "legendFormat": "{{cluster}} - {{exported_namespace}} - {{name}}",
+          "legendFormat": "{{name}} - {{exported_namespace}}",
           "range": false,
           "refId": "A"
         }
@@ -404,7 +404,7 @@
           "format": "time_series",
           "instant": true,
           "interval": "",
-          "legendFormat": "{{cluster}} - {{exported_namespace}} - {{name}}",
+          "legendFormat": "{{name}} - {{exported_namespace}}",
           "range": false,
           "refId": "A"
         }
@@ -500,7 +500,7 @@
           "expr": "(certmanager_certificate_expiration_timestamp_seconds{exported_namespace=~\"$namespace\"} - time())/(24*3600)",
           "instant": false,
           "interval": "",
-          "legendFormat": "{{cluster}} - {{exported_namespace}} - {{name}}",
+          "legendFormat": "{{name}} - {{exported_namespace}}",
           "range": true,
           "refId": "A"
         }
@@ -600,113 +600,13 @@
           "format": "time_series",
           "instant": false,
           "interval": "",
-          "legendFormat": "{{cluster}} - {{exported_namespace}} - {{name}}",
+          "legendFormat": "{{name}} - {{exported_namespace}}",
           "range": false,
           "refId": "A"
         }
       ],
       "title": "Certificate Renewal Events",
       "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
-      "description": "Total number of HTTP requests, based on the selected range",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "axisSoftMin": 0,
-            "fillOpacity": 80,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "lineWidth": 1,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "noValue": "0",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "text",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 10,
-        "w": 24,
-        "x": 0,
-        "y": 36
-      },
-      "id": 10,
-      "options": {
-        "barRadius": 0,
-        "barWidth": 0.97,
-        "fullHighlight": false,
-        "groupWidth": 0.7,
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "orientation": "auto",
-        "showValue": "auto",
-        "stacking": "none",
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        },
-        "xTickLabelRotation": -30,
-        "xTickLabelSpacing": 0
-      },
-      "pluginVersion": "8.3.2",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "disableTextWrap": false,
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "sort_desc(sum by (cluster)(increase(certmanager_http_acme_client_request_count{cluster=~\"$cluster\"}[$__range]))) > 0",
-          "format": "table",
-          "fullMetaSearch": false,
-          "includeNullMetadata": true,
-          "instant": true,
-          "interval": "",
-          "legendFormat": "{{cluster}}",
-          "range": false,
-          "refId": "A",
-          "useBackend": false
-        }
-      ],
-      "title": "ACME Requests by Cluster",
-      "type": "barchart"
     }
   ],
   "schemaVersion": 39,
