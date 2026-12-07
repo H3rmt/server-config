@@ -36,6 +36,10 @@ in
 
   zramSwap.enable = true;
   services = {
+    prometheus.exporters.smartctl = {
+      enable = true;
+      listenAddress = "127.0.0.1";	
+    };
     openssh = {
       enable = true;
       openFirewall = true;
