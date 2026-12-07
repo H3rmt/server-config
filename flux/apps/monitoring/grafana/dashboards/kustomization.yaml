@@ -43,7 +43,7 @@ configMapGenerator:
   - name: grafana-dashboard-cart-manager
     namespace: monitoring
     files:
-      - out/cart-manager-dashboard.json
+      - out/cert-manager-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"
