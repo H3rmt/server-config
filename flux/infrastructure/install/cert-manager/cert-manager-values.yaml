@@ -1,5 +1,7 @@
 installCRDs: true
 replicaCount: 1
+# Let Let's Encrypt suggest renewal windows via ACME Renewal Information.
+featureGates: ACMEUseARI=true
 prometheus:
   enabled: true
   servicemonitor:
