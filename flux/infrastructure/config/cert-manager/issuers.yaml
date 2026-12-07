@@ -6,7 +6,7 @@ spec:
   acme:
     email: enrico@h3rmt.dev
     server: https://acme-v02.api.letsencrypt.org/directory
-    profile: shortlived
+    profile: tlsserver
     privateKeySecretRef:
       name: letsencrypt-prod
     solvers:
@@ -30,7 +30,7 @@ spec:
   acme:
     email: enrico@h3rmt.dev
     server: https://acme-staging-v02.api.letsencrypt.org/directory
-    profile: shortlived
+    profile: tlsserver
     privateKeySecretRef:
       name: letsencrypt-staging
     solvers:

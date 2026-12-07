@@ -44,7 +44,15 @@ gateway:
       mode: Terminate
       certificateRefs:
         - namespace: kube-system
-          name: wildcard-h3rmt-dev-tls
+          name: h3rmt-dev-tls
+        - namespace: kube-system
+          name: infra-h3rmt-dev-tls
+        # - namespace: kube-system
+        #   name: monitor-h3rmt-dev-tls
+        # - namespace: kube-system
+        #   name: home-h3rmt-dev-tls
+        # - namespace: kube-system
+        #   name: ai-h3rmt-dev-tls
     secure-mqtt:
       port: 8883
       protocol: TCP
