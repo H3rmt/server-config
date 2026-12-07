@@ -40,10 +40,17 @@ configMapGenerator:
     options:
       labels:
         grafana_dashboard: "1"
-  - name: grafana-dashboard-cart-manager
+  - name: grafana-dashboard-cert-manager
     namespace: monitoring
     files:
       - out/cert-manager-dashboard.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+  - name: grafana-dashboard-node-exporter
+    namespace: monitoring
+    files:
+      - out/node-exporter-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"
