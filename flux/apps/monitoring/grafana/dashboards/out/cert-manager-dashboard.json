@@ -765,7 +765,7 @@
         "current": {
           "selected": false,
           "text": "All",
-          "value": "$__all"
+          "value": "kube-system"
         },
         "datasource": {
           "type": "prometheus",
