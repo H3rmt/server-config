@@ -8,11 +8,13 @@ metadata:
 spec:
   description: "Grafana (Monitoring)"
   clientID: grafana
-  launchUrl: https://grafana.monitor.h3rmt.dev
+  launchUrl: https://monitor.h3rmt.dev
   callbackUrls:
     - "https://grafana.monitor.h3rmt.dev/login/generic_oauth"
+    - "https://monitor.h3rmt.dev/login/generic_oauth"
   logoutCallbackUrls:
     - "https://grafana.monitor.h3rmt.dev/"
+    - "https://monitor.h3rmt.dev/"
   pkceEnabled: true
   allowedUserGroups:
     - name: monitoring-view-users

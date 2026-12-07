@@ -20,6 +20,7 @@ route:
       external-dns.kubernetes.io/ttl: "300"
     hostnames:
       - grafana.monitor.h3rmt.dev
+      - monitor.h3rmt.dev
 
 persistence:
   enabled: true
