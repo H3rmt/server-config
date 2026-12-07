@@ -3383,9 +3383,9 @@
       {
         "allowCustomValue": true,
         "current": {
-          "selected": true,
-          "text": "Victoria-Metrics (Prometheus API)",
-          "value": "victoria-metrics-prometheus"
+          "text": "",
+          "value": "${DS_PROMETHEUS}",
+          "selected": true
         },
         "includeAll": false,
         "label": "Datasource",
