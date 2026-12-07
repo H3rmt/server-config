@@ -36,7 +36,7 @@ configMapGenerator:
   - name: grafana-dashboard-smartctl
     namespace: monitoring
     files:
-      - out/smartctl-dashboard.json
+      - smartctl-dashboard.json
     options:
       labels:
         grafana_dashboard: "1"

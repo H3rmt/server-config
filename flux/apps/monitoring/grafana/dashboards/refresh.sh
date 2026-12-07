@@ -7,10 +7,11 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 tmp="$(mktemp "/tmp/.dashboard-XXXXXX.json")"
 trap 'rm -f "$tmp" "${tmp}.adapted"' EXIT
 
-IDS=("17869" "17347" "16888" "20417" "22604" "20842")
-REVS=("10" "9" "14" "4" "4" "3")
-OUT_NAMES=("victoriametrics-operator-dashboard.json" "traefik-dashboard.json" "longhorn-dashboard.json" "cloudnativepg-dashboard.json" "smartctl-dashboard.json" "cert-manager-dashboard.json")
-UIDS=("1H179hunk" "n5bu_kv4k" "ozk-lh-mon" "cloudnative-pg" "ce8j0dmrrej9cc" "cdhrcds8aosg0c")
+# smartctl-dashboard.json is maintained locally; don't overwrite it from Grafana.com.
+IDS=("17869" "17347" "16888" "20417" "20842")
+REVS=("10" "9" "14" "4" "3")
+OUT_NAMES=("victoriametrics-operator-dashboard.json" "traefik-dashboard.json" "longhorn-dashboard.json" "cloudnativepg-dashboard.json" "cert-manager-dashboard.json")
+UIDS=("1H179hunk" "n5bu_kv4k" "ozk-lh-mon" "cloudnative-pg" "cdhrcds8aosg0c")
 
 for i in "${!IDS[@]}"; do
   printf '\e[34m==> Downloading Grafana dashboard %s revision %s...\e[0m\n' "${IDS[$i]}" "${REVS[$i]}"
