@@ -8,10 +8,10 @@ tmp="$(mktemp "/tmp/.dashboard-XXXXXX.json")"
 trap 'rm -f "$tmp" "${tmp}.adapted"' EXIT
 
 # smartctl-dashboard.json is maintained locally; don't overwrite it from Grafana.com.
-IDS=("17869" "17347" "16888" "20417" "20842")
-REVS=("10" "9" "14" "4" "3")
-OUT_NAMES=("victoriametrics-operator-dashboard.json" "traefik-dashboard.json" "longhorn-dashboard.json" "cloudnativepg-dashboard.json" "cert-manager-dashboard.json")
-UIDS=("1H179hunk" "n5bu_kv4k" "ozk-lh-mon" "cloudnative-pg" "cdhrcds8aosg0c")
+IDS=("17869" "17347" "16888" "20417" "20842" "1860")
+REVS=("10" "9" "14" "4" "3" "46")
+OUT_NAMES=("victoriametrics-operator-dashboard.json" "traefik-dashboard.json" "longhorn-dashboard.json" "cloudnativepg-dashboard.json" "cert-manager-dashboard.json" "node-exporter-dashboard.json")
+UIDS=("1H179hunk" "n5bu_kv4k" "ozk-lh-mon" "cloudnative-pg" "cdhrcds8aosg0c" "rYdddlPWk")
 
 for i in "${!IDS[@]}"; do
   printf '\e[34m==> Downloading Grafana dashboard %s revision %s...\e[0m\n' "${IDS[$i]}" "${REVS[$i]}"

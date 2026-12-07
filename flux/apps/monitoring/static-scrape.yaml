@@ -1,0 +1,55 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMStaticScrape
+metadata:
+  name: smartctl-servers
+  namespace: monitoring
+spec:
+  jobName: smartctl
+  targetEndpoints:
+    - targets:
+        - 10.42.0.1:9633
+      labels:
+        instance: ovh-1
+      interval: 2m
+      scrapeTimeout: 15s
+    - targets:
+        - 10.42.1.1:9633
+      labels:
+        instance: hetzner-1
+      interval: 2m
+      scrapeTimeout: 15s
+    - targets:
+        - 10.42.3.1:9633
+      labels:
+        instance: home-2
+      interval: 2m
+      scrapeTimeout: 15s
+
+---
+
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMStaticScrape
+metadata:
+  name: node-exporter-servers
+  namespace: monitoring
+spec:
+  jobName: node-exporter
+  targetEndpoints:
+    - targets:
+        - 10.42.0.1:9100
+      labels:
+        instance: ovh-1
+      interval: 20s
+      scrapeTimeout: 5s
+    - targets:
+        - 10.42.1.1:9100
+      labels:
+        instance: hetzner-1
+      interval: 20s
+      scrapeTimeout: 5s
+    - targets:
+        - 10.42.3.1:9100
+      labels:
+        instance: home-2
+      interval: 20s
+      scrapeTimeout: 5s
