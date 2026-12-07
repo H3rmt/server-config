@@ -9,4 +9,4 @@ spec:
   instances: 2
   storage:
     storageClass: local-path
-    size: 15Gi
+    size: 40Gi
