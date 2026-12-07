@@ -2418,7 +2418,7 @@
         {
           "datasource": {
             "type": "__expr__",
-            "uid": "__expr__"
+            "uid": "${DS_EXPRESSION}"
           },
           "expression": "$RECONCILE_ERRORS_BACKUP + $RECONCILE_ERRORS_CLUSTER * 10 + $RECONCILE_ERRORS_POOLER * 100 + $RECONCILE_ERRORS_SCHEDULED_BACKUP * 1000",
           "hide": false,
@@ -2775,7 +2775,7 @@
     {
       "collapsed": false,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -2788,7 +2788,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -3934,7 +3934,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -4903,7 +4903,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -4914,7 +4914,7 @@
     {
       "collapsed": false,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -4927,7 +4927,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -5724,7 +5724,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -6447,7 +6447,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -6458,7 +6458,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -6875,7 +6875,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -6886,7 +6886,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -7292,7 +7292,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -7303,7 +7303,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -7523,7 +7523,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -7534,7 +7534,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -7644,7 +7644,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -7655,7 +7655,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "victoria-metrics-prometheus"
+        "uid": "prometheus"
       },
       "gridPos": {
         "h": 1,
@@ -7897,7 +7897,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "victoria-metrics-prometheus"
+            "uid": "prometheus"
           },
           "refId": "A"
         }
@@ -9215,8 +9215,8 @@
       {
         "current": {
           "selected": false,
-          "text": "Victoria-Metrics (Prometheus API)",
-          "value": "victoria-metrics-prometheus"
+          "text": "Prometheus",
+          "value": "prometheus"
         },
         "hide": 0,
         "includeAll": false,
