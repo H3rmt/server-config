@@ -9,12 +9,12 @@ spec:
     - targets:
         - 10.42.0.1:9633
       labels:
-        node: ovh-1
+        instance: ovh-1
     - targets:
         - 10.42.1.1:9633
       labels:
-        node: hetzner-1
+        instance: hetzner-1
     - targets:
         - 10.42.3.1:9633
       labels:
-        node: home-2
+        instance: home-2
