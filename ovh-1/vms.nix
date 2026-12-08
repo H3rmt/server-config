@@ -9,6 +9,9 @@ let
     sha256 = "sha256-nt22PKeToCvoNk/FE+kYywIiKbhEY1fwST1CVpALTZ8=";
   };
 
+  # Public key selected for root access to the Debian cloud VMs.
+  rootSshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAA/Iusb9djUIvujvzUhkjW7cKysbuNwJPNd/zjmZc+t";
+
   devices = {
     serial = [
       {
@@ -65,6 +68,33 @@ let
   diskPath = vm: "/opt/vms/${vm.disk.name}";
   provisionedMarker = vm: "/opt/vms/.provisioned-${vm.name}-debian13";
 
+  cloudInitSeed =
+    vm:
+    pkgs.runCommand "${vm.name}-cloud-init-seed.iso"
+      {
+        nativeBuildInputs = [ pkgs.cloud-utils ];
+      }
+      ''
+        cat > user-data <<'EOF'
+        #cloud-config
+        disable_root: false
+        ssh_pwauth: false
+        users:
+          - default
+          - name: root
+            lock_passwd: true
+            ssh_authorized_keys:
+              - "${rootSshPublicKey}"
+        EOF
+
+        cat > meta-data <<'EOF'
+        instance-id: iid-${vm.name}
+        local-hostname: ${vm.name}
+        EOF
+
+        cloud-localds --filesystem iso "$out" user-data meta-data
+      '';
+
   provisionService = vm: {
     name = "provision-vm-${vm.name}-disk";
     value = {
@@ -115,6 +145,7 @@ let
               pool = "vms";
               volume = vm.disk.name;
             };
+            install_vol = cloudInitSeed vm;
           }
         );
       in
