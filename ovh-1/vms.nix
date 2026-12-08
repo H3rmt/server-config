@@ -5,6 +5,26 @@ let
     url = "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso";
     sha256 = "sha256-N3DHpUiQ91dKaKi0AuVTgGqB1rzPs3lVTKrTqahXkx4=";
   };
+  devices = {
+    serial = [
+      {
+        type = "pty";
+        target = {
+          type = "isa-serial";
+          port = 0;
+        };
+      }
+    ];
+    console = [
+      {
+        type = "pty";
+        target = {
+          type = "serial";
+          port = 0;
+        };
+      }
+    ];
+  };
 in
 {
   systemd.tmpfiles.rules = [
@@ -62,7 +82,7 @@ in
       {
         active = true;
         definition = nixvirt.lib.domain.writeXML (
-          nixvirt.lib.domain.templates.linux {
+          pkgs.lib.recursiveUpdate (nixvirt.lib.domain.templates.linux {
             name = "minecraft-savi";
             uuid = "b641164c-7102-4d9c-9407-676f46d8d765";
             vcpu.count = 6;
@@ -76,9 +96,8 @@ in
             };
             install_vol = "${debianIso}";
             bridge_name = "virbr0";
-            # Keep the graphical installer display reachable only on the host.
             virtio_video = false;
-          }
+          }) devices
         );
       }
     ];
