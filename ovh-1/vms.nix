@@ -3,7 +3,7 @@ let
   nixvirt = inputs.nix-virt;
   debianIso = pkgs.fetchurl {
     url = "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso";
-    sha256 = "0000000000000000000000000000000000000000000000000000";
+    sha256 = "sha256-N3DHpUiQ91dKaKi0AuVTgGqB1rzPs3lVTKrTqahXkx4=";
   };
 in
 {
