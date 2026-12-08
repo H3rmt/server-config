@@ -14,6 +14,7 @@ in
     enable = true;
     connections."qemu:///system".networks = [
       {
+        active = true;
         definition = nixvirt.lib.network.writeXML (
           nixvirt.lib.network.templates.bridge {
             name = "default";
@@ -22,19 +23,17 @@ in
             subnet_byte = 113;
           }
         );
-        active = true;
       }
     ];
-
     connections."qemu:///system".pools = [
       {
+        active = true;
         definition = nixvirt.lib.pool.writeXML {
           name = "vms";
           uuid = "a6b563b5-6ad5-41b5-9cd8-d75777c6479a";
           type = "dir";
           target.path = "/opt/vms";
         };
-        active = true;
         volumes = [
           {
             definition = nixvirt.lib.volume.writeXML {
@@ -59,12 +58,12 @@ in
         ];
       }
     ];
-
     connections."qemu:///system".domains = [
       {
+        active = true;
         definition = nixvirt.lib.domain.writeXML (
           nixvirt.lib.domain.templates.linux {
-            name = "ovh-nixos";
+            name = "minecraft-savi";
             uuid = "b641164c-7102-4d9c-9407-676f46d8d765";
             vcpu.count = 6;
             memory = {
