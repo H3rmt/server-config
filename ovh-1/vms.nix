@@ -84,24 +84,26 @@ in
       {
         active = true;
         restart = true;
-        definition = nixvirt.lib.domain.writeXML (
-          pkgs.lib.recursiveUpdate (nixvirt.lib.domain.templates.linux {
-            name = "minecraft-savi";
-            uuid = "b641164c-7102-4d9c-9407-676f46d8d765";
-            vcpu.count = 6;
-            memory = {
-              count = 12;
-              unit = "GiB";
+        definition =
+          let
+            base = nixvirt.lib.domain.templates.linux {
+              name = "minecraft-savi";
+              uuid = "b641164c-7102-4d9c-9407-676f46d8d765";
+              vcpu.count = 6;
+              memory = {
+                count = 12;
+                unit = "GiB";
+              };
+              storage_vol = {
+                pool = "vms";
+                volume = "one.qcow2";
+              };
+              install_vol = "${debianIso}";
+              bridge_name = "virbr0";
+              virtio_video = false;
             };
-            storage_vol = {
-              pool = "vms";
-              volume = "one.qcow2";
-            };
-            install_vol = "${debianIso}";
-            bridge_name = "virbr0";
-            virtio_video = false;
-          }) devices
-        );
+          in
+          nixvirt.lib.domain.writeXML (base // { devices = base.devices // devices; });
       }
     ];
   };
