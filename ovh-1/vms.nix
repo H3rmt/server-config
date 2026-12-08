@@ -6,7 +6,7 @@ let
   cloudImages.debian13 = pkgs.fetchurl {
     url = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2";
     # Replace with the actual sha256 when building:
-    sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    sha256 = "sha256-nt22PKeToCvoNk/FE+kYywIiKbhEY1fwST1CVpALTZ8=";
   };
 
   devices = {
