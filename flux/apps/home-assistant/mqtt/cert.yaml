@@ -6,7 +6,7 @@ metadata:
 spec:
   secretName: mqtts-tls
   issuerRef:
-    name: letsencrypt-prod
+    name: letsencrypt-prod-long
     kind: ClusterIssuer
   dnsNames:
-    - home-mqtt.h3rmt.dev
+    - mqtt.home.h3rmt.dev
