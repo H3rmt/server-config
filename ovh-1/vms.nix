@@ -35,6 +35,7 @@ in
     connections."qemu:///system".networks = [
       {
         active = true;
+        restart = true;
         definition = nixvirt.lib.network.writeXML (
           nixvirt.lib.network.templates.bridge {
             name = "default";
@@ -48,6 +49,7 @@ in
     connections."qemu:///system".pools = [
       {
         active = true;
+        restart = true;
         definition = nixvirt.lib.pool.writeXML {
           name = "vms";
           uuid = "a6b563b5-6ad5-41b5-9cd8-d75777c6479a";
@@ -81,6 +83,7 @@ in
     connections."qemu:///system".domains = [
       {
         active = true;
+        restart = true;
         definition = nixvirt.lib.domain.writeXML (
           pkgs.lib.recursiveUpdate (nixvirt.lib.domain.templates.linux {
             name = "minecraft-savi";
