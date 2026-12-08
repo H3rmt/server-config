@@ -145,7 +145,7 @@ let
               pool = "vms";
               volume = vm.disk.name;
             };
-            install_vol = cloudInitSeed vm;
+            install_vol = toString (cloudInitSeed vm);
           }
         );
       in
