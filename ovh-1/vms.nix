@@ -7,6 +7,9 @@ let
   };
 in
 {
+  systemd.tmpfiles.rules = [
+    "d /opt/vms 0755 root root -"
+  ];
   virtualisation.libvirt = {
     enable = true;
     connections."qemu:///system".networks = [
@@ -29,7 +32,7 @@ in
           name = "vms";
           uuid = "a6b563b5-6ad5-41b5-9cd8-d75777c6479a";
           type = "dir";
-          target.path = "/var/lib/libvirt/images/nixvirt-vms";
+          target.path = "/opt/vms";
         };
         active = true;
         volumes = [
