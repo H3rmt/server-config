@@ -6,6 +6,7 @@
   imports = [
     ./net.nix
     ./host.nix
+    ./vms.nix
   ];
 
   networking.nftables.enable = true;
