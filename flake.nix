@@ -10,17 +10,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-virt = {
-      url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
   outputs =
     inputs@{
       nixpkgs,
       flake-parts,
       sops-nix,
-      nix-virt,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -55,7 +50,6 @@
               ./secrets.nix
               ./base.nix
               ./ovh-1/index.nix
-              nix-virt.nixosModules.default
               sops-nix.nixosModules.sops
             ];
           };
@@ -67,7 +61,6 @@
               ./secrets.nix
               ./base.nix
               ./home-2/index.nix
-              nix-virt.nixosModules.default
               sops-nix.nixosModules.sops
             ];
           };
@@ -79,7 +72,6 @@
               ./secrets.nix
               ./base.nix
               ./hetzner-1/index.nix
-              nix-virt.nixosModules.default
               sops-nix.nixosModules.sops
             ];
           };
