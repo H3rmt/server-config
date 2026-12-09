@@ -89,21 +89,27 @@ let
         EOF
 
         cat > meta-data <<'EOF'
-        instance-id: iid-${vm.name}-network-v2
+        instance-id: iid-${vm.name}-network-v4
         local-hostname: ${vm.name}
         EOF
 
-        cat > network-config <<'EOF'
-        version: 2
-        ethernets:
-          primary:
-            match:
-              macaddress: "${vm.domain.net_iface_mac}"
-            dhcp4: true
-            dhcp6: false
+        cat >> user-data <<'EOF'
+        network:
+          config: disabled
+        write_files:
+          - path: /etc/systemd/network/10-enp1s0.network
+            permissions: '0644'
+            content: |
+              [Match]
+              MACAddress=${vm.domain.net_iface_mac}
+
+              [Network]
+              DHCP=ipv4
+        runcmd:
+          - [systemctl, restart, systemd-networkd]
         EOF
 
-        cloud-localds --filesystem iso --network-config network-config "$out" user-data meta-data
+        cloud-localds --filesystem iso "$out" user-data meta-data
       '';
 
   provisionService = vm: {
