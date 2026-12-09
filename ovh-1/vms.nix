@@ -49,6 +49,7 @@ let
           unit = "GiB";
         };
         bridge_name = "virbr0";
+        net_iface_mac = "52:54:00:f5:b0:94";
         virtio_video = false;
       };
     }
@@ -88,11 +89,21 @@ let
         EOF
 
         cat > meta-data <<'EOF'
-        instance-id: iid-${vm.name}
+        instance-id: iid-${vm.name}-network-v2
         local-hostname: ${vm.name}
         EOF
 
-        cloud-localds --filesystem iso "$out" user-data meta-data
+        cat > network-config <<'EOF'
+        version: 2
+        ethernets:
+          primary:
+            match:
+              macaddress: "${vm.domain.net_iface_mac}"
+            dhcp4: true
+            dhcp6: false
+        EOF
+
+        cloud-localds --filesystem iso --network-config network-config "$out" user-data meta-data
       '';
 
   provisionService = vm: {
