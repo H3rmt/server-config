@@ -69,49 +69,6 @@ let
   diskPath = vm: "/opt/vms/${vm.disk.name}";
   provisionedMarker = vm: "/opt/vms/.provisioned-${vm.name}-debian13";
 
-  cloudInitSeed =
-    vm:
-    pkgs.runCommand "${vm.name}-cloud-init-seed.iso"
-      {
-        nativeBuildInputs = [ pkgs.cloud-utils ];
-      }
-      ''
-        cat > user-data <<'EOF'
-        #cloud-config
-        disable_root: false
-        ssh_pwauth: false
-        users:
-          - default
-          - name: root
-            lock_passwd: true
-            ssh_authorized_keys:
-              - "${rootSshPublicKey}"
-        EOF
-
-        cat > meta-data <<'EOF'
-        instance-id: iid-${vm.name}-network-v4
-        local-hostname: ${vm.name}
-        EOF
-
-        cat >> user-data <<'EOF'
-        network:
-          config: disabled
-        write_files:
-          - path: /etc/systemd/network/10-enp1s0.network
-            permissions: '0644'
-            content: |
-              [Match]
-              MACAddress=${vm.domain.net_iface_mac}
-
-              [Network]
-              DHCP=ipv4
-        runcmd:
-          - [systemctl, restart, systemd-networkd]
-        EOF
-
-        cloud-localds --filesystem iso "$out" user-data meta-data
-      '';
-
   provisionService = vm: {
     name = "provision-vm-${vm.name}-disk";
     value = {
@@ -162,7 +119,6 @@ let
               pool = "vms";
               volume = vm.disk.name;
             };
-            install_vol = toString (cloudInitSeed vm);
           }
         );
       in
