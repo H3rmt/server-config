@@ -72,6 +72,7 @@
     nodeLabel = [
       "location=france"
       "size=large"
+      "entrance=true"
     ];
     # Note: This must be true the very first time the cluster is initialized, but must be set to false for subsequent runs.
     clusterInit = false;

@@ -47,6 +47,7 @@
     nodeLabel = [
       "location=germany"
       "size=small"
+      "entrance=true"
     ];
     clusterInit = false;
     serverAddr = "https://k3s.h3rmt.dev:6443";

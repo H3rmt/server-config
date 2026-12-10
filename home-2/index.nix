@@ -65,6 +65,7 @@ in
       "nvidia.com/gpu.present=true"
       "thread-usb=1"
       "location=home"
+      "entrance=false"
       "size=large"
     ];
     clusterInit = false;
