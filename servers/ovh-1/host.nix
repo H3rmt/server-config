@@ -11,11 +11,10 @@ in
 {
   boot = {
     kernel.sysctl = {
-      "vm.swappiness" = 2;
-      "net.ipv4.ping_group_range" = "0 2000000";
-      "net.ipv4.ip_unprivileged_port_start" = 0;
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
+      "net.core.rmem_max"=7500000;
+      "net.core.wmem_max"=7500000;
     };
 
     # UEFI boot setup for this host.
@@ -27,8 +26,6 @@ in
     # require it; it auto-loads when virtualization is actually used.
     supportedFilesystems = [ "nfs" ];
     kernelModules = [
-      "nvme_fabrics"
-      "nvme_tcp"
       "iscsi_tcp"
     ];
     kernelParams = [

@@ -8,11 +8,10 @@
 
   boot = {
     kernel.sysctl = {
-      "vm.swappiness" = 2;
-      "net.ipv4.ping_group_range" = "0 2000000";
-      "net.ipv4.ip_unprivileged_port_start" = 0;
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
+      "net.core.rmem_max"=7500000;
+      "net.core.wmem_max"=7500000;
     };
     # SeaBIOS needs GRUB here; systemd-boot only works with UEFI.
     loader.grub = {
@@ -23,13 +22,10 @@
     # No host-specific always-on kernel modules needed.
     supportedFilesystems = [ "nfs" ];
     kernelModules = [
-      "nvme_fabrics"
-      "nvme_tcp"
       "iscsi_tcp"
     ];
     kernelParams = [
       "boot.shell_on_fail"
-      "nvme_core.multipath=Y"
       "hugepagesz=2M"
       "hugepages=1024"
     ];
@@ -53,13 +49,10 @@
     ];
   };
 
-  hardware.cpu.amd.updateMicrocode = true;
-
   fileSystems."/" = {
     device = "/dev/disk/by-label/NIXROOT";
     fsType = "ext4";
   };
-
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/NIXBOOT";
     fsType = "ext4";

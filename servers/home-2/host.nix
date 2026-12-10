@@ -7,21 +7,11 @@
 {
   boot = {
     kernel.sysctl = {
-      "vm.swappiness" = 2;
-      "net.ipv4.ping_group_range" = "0 2000000";
-      "net.ipv4.ip_unprivileged_port_start" = 0;
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
       "net.ipv6.conf.all.accept_ra" = 2;
       "net.ipv6.conf.all.accept_ra_rt_info_max_plen" = 64;
     };
-    # loader = {
-    # grub = {
-    # enable = true;
-    # efiSupport = false;
-    # device = "/dev/sda";
-    # };
-    # };
     # UEFI boot setup for this host.
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
@@ -34,8 +24,6 @@
       "nfs"
     ];
     kernelModules = [
-      "nvme_fabrics"
-      "nvme_tcp"
       "iscsi_tcp"
     ];
     kernelParams = [
@@ -54,8 +42,7 @@
       "sd_mod"
     ];
 
-    # Nvidia
-    # initrd.kernelModules = [ "nvidia" "i915" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+    # No extra early-boot modules needed.
     initrd.kernelModules = [ ];
 
     # Run ARM containers/builds via binfmt on x86_64.

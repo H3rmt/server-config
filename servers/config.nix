@@ -53,6 +53,10 @@
           public-ip-v4 = "167.235.249.79";
           public-ip-v6 = "2a01:4f8:c014:532f::1";
         };
+        "racknerd-1" = {
+          public-ip-v4 = "192.210.233.50";
+          public-ip-v6 = "";
+        };
       };
       nameservers-hetzner = [
         "2a01:4ff:ff00::add:1"

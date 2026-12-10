@@ -18,14 +18,13 @@
       eth0 = {
         allowedTCPPorts = [
           80 # Traefik HTTP
-          443 # Traefik HTTPS/WebSocket
+          443 # Traefik HTTPS
           6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
           2379 # k3s, etcd clients: required if using a "High Availability Embedded etcd" configuration
           2380 # k3s, etcd peers: required if using a "High Availability Embedded etcd" configuration
+
           222 # temp ssh access
-          25565 # temp minecraft access
-          25566 # temp minecraft 2 access
-          25566 # temp minecraft access
+          25565 # minecraft access
           8443 # incus webui
           8100 # minecraft webui
         ];
@@ -34,6 +33,8 @@
           51820 # k3s, flannel-wg (wireguard-native): required so NATed nodes (home-2) can establish the tunnel
           51821 # k3s, flannel-wg-v6
           8472 # k3s, flannel: required if using multi-node for inter-node networking
+
+          25565 # minecraft voice mod access
         ];
       };
       incusbr0 = {

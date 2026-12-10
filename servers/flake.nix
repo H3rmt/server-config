@@ -75,6 +75,17 @@
               sops-nix.nixosModules.sops
             ];
           };
+          racknerd-1 = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs; };
+            modules = [
+              ./config.nix
+              ./secrets.nix
+              ./base.nix
+              ./racknerd-1/index.nix
+              sops-nix.nixosModules.sops
+            ];
+          };
         };
       };
     };
