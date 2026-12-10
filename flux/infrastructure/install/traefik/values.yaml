@@ -7,6 +7,8 @@ global:
 deployment:
   kind: DaemonSet
   minReadySeconds: 2
+nodeSelector:
+  external: "true"
 
 service:
   spec:
