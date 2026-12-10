@@ -1,6 +1,3 @@
-image:
-  repository: gcr.io/k8s-staging-external-dns/external-dns
-  tag: v20260730-v0.21.0-135-g05e84d65@sha256:d019364e5632c655694d1f7a465f624c48b1f0292088ec457e9ef86546951e4c
 logLevel: debug
 policy: sync
 registry: txt
