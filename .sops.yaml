@@ -4,16 +4,18 @@ keys:
   - &home-2 age1k2d4669dj7r8cscf8pv2c6j6zdh07el2ktfjqclzq0st3m93l3cqn83k7g
   - &ovh-1 age1wrn8hs0mwmj0hr2qwjamrn7fm0l8dezhjqjz3ddm9x64n5l5d5wsad7a7e
   - &hetzner-1 age1tf6xjljuhvugsj7l558ym7kjd7udl54hv97kwlemxpvsj0e57qjsusyk57
+  - &racknerd-1 age1mch0plcahespt2mctc5tynw702640qaxyywav33rchzr3skl4qpqll6hh9
 
 creation_rules:
-  - path_regex: ^secrets/nixos\.raw\.yaml$
+  - path_regex: ^servers/secrets/nixos\.raw\.yaml$
     key_groups:
       - age:
           - *dev
           - *home-2
           - *ovh-1
           - *hetzner-1
-  - path_regex: ^home-2/secrets/nixos\.raw\.yaml$
+          - *racknerd-1
+  - path_regex: ^servers/home-2/secrets/nixos\.raw\.yaml$
     key_groups:
       - age:
           - *dev

@@ -5,6 +5,10 @@
 # update ips, macs, etc in net.nix
 # values from /etc/nixos
 
+# get new age key from sshkey
+ssh-keygen -y -f /etc/ssh/ssh_host_ed25519_key | nix --extra-experimental-features 'nix-command flakes' run nixpkgs#ssh-to-age --
+# add value to /.sops.yaml
+
 # check nix channel
 nix-channel --list
 nix-channel --remove nixos
@@ -34,7 +38,7 @@ After the new server has its SSH host key, derive its public age recipient on
 that server:
 
 ```sh
-ssh-keygen -y -f /etc/ssh/ssh_host_ed25519_key | nix run nixpkgs#ssh-to-age --
+
 ```
 
 Copy only the resulting `age1...` public value and add it to the rules in `.sops.yaml`. Then rerun the raw.yaml files
