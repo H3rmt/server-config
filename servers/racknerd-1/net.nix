@@ -6,7 +6,8 @@
       matchConfig.Name = "eth0";
       dns = config.custom.nameservers;
       address = [
-        "${config.custom.server."racknerd".public-ip-v4}/27" ];
+        "${config.custom.server."racknerd-1".public-ip-v4}/27"
+      ];
       routes = [
         {
           Gateway = "192.210.233.33";

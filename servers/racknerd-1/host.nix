@@ -28,7 +28,10 @@
     ];
     # Minimal storage/virtualization modules required early during boot.
     initrd.availableKernelModules = [
-      "ata_piix" "uhci_hcd" "xen_blkfront" "vmw_pvscsi"
+      "ata_piix"
+      "uhci_hcd"
+      "xen_blkfront"
+      "vmw_pvscsi"
     ];
 
     # No extra early-boot modules needed.

@@ -10,8 +10,8 @@
     kernel.sysctl = {
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
-      "net.core.rmem_max"=7500000;
-      "net.core.wmem_max"=7500000;
+      "net.core.rmem_max" = 7500000;
+      "net.core.wmem_max" = 7500000;
     };
     # SeaBIOS needs GRUB here; systemd-boot only works with UEFI.
     loader.grub = {

@@ -1,32 +1,32 @@
-## Install: 
-```
-# adjust networking and copy generated hardware config from /etc/nixos
+## Install:
+
+```bash
+# update boot.* in host.nix
+# update ips, macs, etc in net.nix
+# values from /etc/nixos
 
 # check nix channel
 nix-channel --list
 nix-channel --remove nixos
 nix-channel --add https://nixos.org/channels/nixos-unstable nixos
-nix-channel --update
+nix-channel --update -v
 
-nix-shell -p git nix-output-monitor micro htop tmux
+nix-shell -p git micro htop tmux
 
-git clone git@github.com:H3rmt/server-config.git /root/server-config
+git clone https://github.com/H3rmt/server-config.git /root/server-config
 
-# update boot.* in host.nix
-
-# update ips, macs, etc in net.nix
-
-# edit the ignored *.raw.yaml files, then execute them
-./secrets/nixos.raw.yaml
-./home-2/secrets/nixos.raw.yaml
-
-nixos-rebuild switch --flake '/root/server-config/servers#' |& nom
+# adjust hostname
+hostname racknerd-1 # (use hostname here)
+# try build
+nixos-rebuild build --flake '/root/server-config/servers#'
+# remove old files to prevent accidental build
+mv /etc/nixos /etc/nixos-old
 ```
 
 ## NixOS secrets
 
 SOPS-Nix decrypts NixOS secrets at activation using each host's SSH host key.
-The NixOS secret files are encrypted for their target hosts and an external admin age identity at `./age.key`. 
+The NixOS secret files are encrypted for their target hosts and an external admin age identity at `./age.key`.
 
 ## Add a server
 
