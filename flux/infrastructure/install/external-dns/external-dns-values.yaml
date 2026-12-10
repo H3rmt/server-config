@@ -10,7 +10,7 @@ sources:
   - gateway-httproute
   - gateway-tlsroute
   - gateway-tcproute
-  - gateway-udproute
+  # - gateway-udproute
 managedRecordTypes:
   - A
   - AAAA
