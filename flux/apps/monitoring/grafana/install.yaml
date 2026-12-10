@@ -9,7 +9,9 @@ spec:
   ref:
     tag: 15.0.0
     digest: sha256:86344ea46a2d19bec8d3c252735875382f37e27ca19ec4f317c7fb3c2936f6f9
-
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
 ---
 
 apiVersion: helm.toolkit.fluxcd.io/v2
