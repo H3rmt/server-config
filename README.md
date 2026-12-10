@@ -10,18 +10,17 @@ nix-channel --update
 
 nix-shell -p git nix-output-monitor micro htop tmux
 
-mv /etc/nixos /etc/nixos-old
-git clone git@github.com:H3rmt/server-config.git /etc/nixos
+git clone git@github.com:H3rmt/server-config.git /root/server-config
 
 # update boot.* in host.nix
 
 # update ips, macs, etc in net.nix
 
-# edit the ignored *.raw.yaml files, then execute them from the repo root
+# edit the ignored *.raw.yaml files, then execute them
 ./secrets/nixos.raw.yaml
 ./home-2/secrets/nixos.raw.yaml
 
-nixos-rebuild switch --flake '.#' |& nom
+nixos-rebuild switch --flake '/root/server-config/servers#' |& nom
 ```
 
 ## NixOS secrets

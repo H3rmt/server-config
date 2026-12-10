@@ -7,6 +7,7 @@ global:
 deployment:
   kind: DaemonSet
   minReadySeconds: 2
+# might want to disable on new install
 nodeSelector:
   entrance: "true"
 
