@@ -21,6 +21,7 @@ in
     loader.systemd-boot = {
       enable = true;
     };
+    loader.timeout = 15;
 
     # Kept empty intentionally: kvm-intel was removed because host boot does not
     # require it; it auto-loads when virtualization is actually used.

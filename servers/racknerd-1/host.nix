@@ -10,11 +10,14 @@
     kernel.sysctl = {
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
+      "net.core.rmem_max" = 7500000;
+      "net.core.wmem_max" = 7500000;
     };
     loader.grub = {
       enable = true;
       efiSupport = false;
       device = "/dev/vda";
+      timeout = 15;
     };
     # No host-specific always-on kernel modules needed.
     supportedFilesystems = [ "nfs" ];

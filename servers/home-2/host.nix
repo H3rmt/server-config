@@ -11,9 +11,15 @@
       "net.ipv6.conf.all.forwarding" = 1;
       "net.ipv6.conf.all.accept_ra" = 2;
       "net.ipv6.conf.all.accept_ra_rt_info_max_plen" = 64;
+      "net.core.rmem_max" = 7500000;
+      "net.core.wmem_max" = 7500000;
     };
     # UEFI boot setup for this host.
-    loader.systemd-boot.enable = true;
+    loader.systemd-boot = {
+      enable = true;
+    };
+    loader.timeout 15;
+
     loader.efi.canTouchEfiVariables = true;
     zfs.forceImportRoot = false;
     zfs.extraPools = [ "tank" ];
