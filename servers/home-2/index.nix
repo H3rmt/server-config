@@ -36,7 +36,7 @@ in
     trustedInterfaces = [
       "cni0"
       "flannel-wg"
-      "flannel-wg-v6"
+      # "flannel-wg-v6" # IPv6 cluster networking disabled
       "wpan0"
     ];
   };

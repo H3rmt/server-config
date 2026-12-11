@@ -27,6 +27,17 @@ nixos-rebuild build --flake '/root/server-config/servers#'
 mv /etc/nixos /etc/nixos-old
 ```
 
+## NixOS pre-commit build check
+
+The pre-commit hook builds all NixOS configurations before allowing a commit.
+Enable the repository hook once with:
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+You can also run the check directly with `./scripts/check-nixos-builds.sh`.
+
 ## NixOS secrets
 
 SOPS-Nix decrypts NixOS secrets at activation using each host's SSH host key.

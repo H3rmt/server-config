@@ -15,12 +15,12 @@
     rejectPackets = true;
     interfaces.eth0.allowedUDPPorts = [
       51820 # k3s flannel WireGuard
-      51821 # k3s flannel IPv6 WireGuard
+      # 51821 # k3s flannel IPv6 WireGuard (IPv6 cluster networking disabled)
     ];
     trustedInterfaces = [
       "cni0"
       "flannel-wg"
-      "flannel-wg-v6"
+      # "flannel-wg-v6" # IPv6 cluster networking disabled
     ];
   };
 
