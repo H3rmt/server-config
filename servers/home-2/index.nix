@@ -26,7 +26,7 @@ in
   networking.firewall = {
     enable = true;
     rejectPackets = true;
-    interfaces."eth0" = {
+    interfaces."home-uplink" = {
       allowedTCPPorts = [ ];
       allowedUDPPorts = [
         51820 # k3s, flannel-wg: accept the OVH peer over the host's global IPv6
