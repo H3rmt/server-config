@@ -19,7 +19,7 @@ spec:
         location: "home"
       containers:
         - name: piper
-          image: lscr.io/linuxserver/piper:latest@sha256:12f57fae6495e48a68962e0b084d9bd17bb034abb8b07201dfbe6d2f5931fd26
+          image: lscr.io/linuxserver/piper:latest@sha256:0bc084e299ae5e84ebabb25a8c8242c148408e40b62ffa84b6d1f4256425cc94
           ports:
             - name: wyoming
               containerPort: 10200
