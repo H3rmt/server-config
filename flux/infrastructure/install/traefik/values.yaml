@@ -30,6 +30,8 @@ ingressClass:
 
 gateway:
   name: traefik
+  annotations:
+    external-dns.kubernetes.io/target: "167.235.249.79,37.187.250.146"
   # defaultScope: "All"
   listeners:
     web:
