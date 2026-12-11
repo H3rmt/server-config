@@ -32,7 +32,7 @@ in
     ];
   };
   boot.tmp.cleanOnBoot = true;
-  boot.kernelPackages = latestKernelPackage;
+  boot.kernelPackages = lib.mkDefault latestKernelPackage;
 
   zramSwap.enable = true;
   services = {
