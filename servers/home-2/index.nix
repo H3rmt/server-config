@@ -29,6 +29,7 @@ in
     interfaces."eth0" = {
       allowedTCPPorts = [ ];
       allowedUDPPorts = [
+        51820 # k3s, flannel-wg: accept the OVH peer over the host's global IPv6
         5353 # mDNS
         9522 # SMA Speedwire
       ];
@@ -70,6 +71,7 @@ in
     ];
     clusterInit = false;
     serverAddr = "https://k3s.h3rmt.dev:6443";
+    extraFlags = [ "--node-external-ip=2a02:810d:2c04:8600:329c:23ff:fece:db65" ];
   };
 
   systemd.services.k3s.unitConfig.RequiresMountsFor = "/mnt/tank-longhorn";
