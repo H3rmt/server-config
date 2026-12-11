@@ -18,7 +18,7 @@
     loader.systemd-boot = {
       enable = true;
     };
-    loader.timeout 15;
+    loader.timeout = 15;
 
     loader.efi.canTouchEfiVariables = true;
     zfs.forceImportRoot = false;
