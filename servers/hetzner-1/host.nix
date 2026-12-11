@@ -28,8 +28,6 @@
     ];
     kernelParams = [
       "boot.shell_on_fail"
-      "hugepagesz=2M"
-      "hugepages=1024"
     ];
     # Minimal storage/virtualization modules required early during boot.
     initrd.availableKernelModules = [
