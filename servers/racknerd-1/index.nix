@@ -6,6 +6,8 @@
   imports = [
     ./net.nix
     ./host.nix
+    ./secrets.nix
+    ../wireguard-mesh.nix
   ];
 
   networking.nftables.enable = true;
@@ -13,14 +15,8 @@
   networking.firewall = {
     enable = true;
     rejectPackets = true;
-    interfaces.eth0.allowedUDPPorts = [
-      51820 # k3s flannel WireGuard
-      # 51821 # k3s flannel IPv6 WireGuard (IPv6 cluster networking disabled)
-    ];
     trustedInterfaces = [
       "cni0"
-      "flannel-wg"
-      # "flannel-wg-v6" # IPv6 cluster networking disabled
     ];
   };
 
@@ -35,6 +31,11 @@
       "entrance=false"
     ];
     clusterInit = false;
-    serverAddr = "https://k3s.h3rmt.dev:6443";
+    serverAddr = "https://${config.custom.server."hetzner-1".wireguard-mesh-ip}:6443";
+    extraFlags = [
+      "--flannel-iface=wg-mesh"
+      "--node-ip=${config.custom.server."racknerd-1".wireguard-mesh-ip}"
+      "--node-external-ip=${config.custom.server."racknerd-1".public-ip-v4}"
+    ];
   };
 }

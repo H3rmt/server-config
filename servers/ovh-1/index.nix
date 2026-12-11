@@ -7,6 +7,8 @@
     ./net.nix
     ./host.nix
     ./vms.nix
+    ./secrets.nix
+    ../wireguard-mesh.nix
   ];
 
   networking.nftables.enable = true;
@@ -15,7 +17,7 @@
     enable = true;
     rejectPackets = true;
     interfaces = {
-      eth0 = {
+      eno1 = {
         allowedTCPPorts = [
           80 # Traefik HTTP
           443 # Traefik HTTPS
@@ -30,9 +32,6 @@
         ];
         allowedUDPPorts = [
           443 # Traefik HTTP/3
-          51820 # k3s, flannel-wg (wireguard-native): required so NATed nodes (home-2) can establish the tunnel
-          # 51821 # k3s, flannel-wg-v6 (IPv6 cluster networking disabled)
-          8472 # k3s, flannel: required if using multi-node for inter-node networking
 
           25565 # minecraft voice mod access
         ];
@@ -50,8 +49,6 @@
     };
     trustedInterfaces = [
       "cni0"
-      "flannel-wg"
-      # "flannel-wg-v6" # IPv6 cluster networking disabled
     ];
   };
 
@@ -78,10 +75,11 @@
     # Note: This must be true the very first time the cluster is initialized, but must be set to false for subsequent runs.
     clusterInit = false;
     # Might need to be disabled on very first time
-    serverAddr = "https://k3s.h3rmt.dev:6443";
+    serverAddr = "https://${config.custom.server."hetzner-1".wireguard-mesh-ip}:6443";
     extraFlags = [
-      "--flannel-backend=wireguard-native"
-      "--flannel-external-ip"
+      "--flannel-backend=vxlan"
+      "--flannel-iface=wg-mesh"
+      "--node-ip=${config.custom.server."ovh-1".wireguard-mesh-ip}"
       "--disable=traefik"
       # IPv6 pod/service networking is disabled; host-level IPv6 remains enabled.
       # "--flannel-ipv6-masq"
@@ -93,6 +91,7 @@
       "--node-external-ip=${config.custom.server."ovh-1".public-ip-v4},${
         config.custom.server."ovh-1".public-ip-v6
       }"
+      "--tls-san=${config.custom.server."ovh-1".wireguard-mesh-ip}"
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];
   };

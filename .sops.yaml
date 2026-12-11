@@ -20,6 +20,26 @@ creation_rules:
       - age:
           - *dev
           - *home-2
+  - path_regex: ^servers/hetzner-1/secrets/wireguard-mesh\.raw\.yaml$
+    key_groups:
+      - age:
+          - *dev
+          - *hetzner-1
+  - path_regex: ^servers/ovh-1/secrets/wireguard-mesh\.raw\.yaml$
+    key_groups:
+      - age:
+          - *dev
+          - *ovh-1
+  - path_regex: ^servers/racknerd-1/secrets/wireguard-mesh\.raw\.yaml$
+    key_groups:
+      - age:
+          - *dev
+          - *racknerd-1
+  - path_regex: ^servers/home-2/secrets/wireguard-mesh\.raw\.yaml$
+    key_groups:
+      - age:
+          - *dev
+          - *home-2
   - path_regex: ^flux/.*\.raw\.yaml$
     encrypted_regex: "^(data|stringData)$"
     key_groups:

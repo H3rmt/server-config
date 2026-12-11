@@ -8,6 +8,8 @@
   imports = [
     ./net.nix
     ./host.nix
+    ./secrets.nix
+    ../wireguard-mesh.nix
   ];
 
   networking.nftables.enable = true;
@@ -25,15 +27,10 @@
       ];
       allowedUDPPorts = [
         443 # Traefik HTTP/3
-        51820 # k3s, flannel-wg (wireguard-native): required so NATed nodes (home-2) can establish the tunnel
-        # 51821 # k3s, flannel-wg-v6 (IPv6 cluster networking disabled)
-        8472 # k3s, flannel: required if using multi-node for inter-node networking
       ];
     };
     trustedInterfaces = [
       "cni0"
-      "flannel-wg"
-      # "flannel-wg-v6" # IPv6 cluster networking disabled
     ];
   };
 
@@ -50,10 +47,11 @@
       "entrance=true"
     ];
     clusterInit = false;
-    serverAddr = "https://k3s.h3rmt.dev:6443";
+    serverAddr = "https://${config.custom.server."ovh-1".wireguard-mesh-ip}:6443";
     extraFlags = [
-      "--flannel-backend=wireguard-native"
-      "--flannel-external-ip"
+      "--flannel-backend=vxlan"
+      "--flannel-iface=wg-mesh"
+      "--node-ip=${config.custom.server."hetzner-1".wireguard-mesh-ip}"
       "--disable=traefik"
       # IPv6 pod/service networking is disabled; host-level IPv6 remains enabled.
       # "--flannel-ipv6-masq"
@@ -62,6 +60,7 @@
       "--cluster-cidr=10.42.0.0/16"
       "--service-cidr=10.43.0.0/16"
       "--tls-san=k3s.h3rmt.dev"
+      "--tls-san=${config.custom.server."hetzner-1".wireguard-mesh-ip}"
       "--node-external-ip=${config.custom.server."hetzner-1".public-ip-v4},${
         config.custom.server."hetzner-1".public-ip-v6
       }"
