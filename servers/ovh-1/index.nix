@@ -22,8 +22,6 @@
           80 # Traefik HTTP
           443 # Traefik HTTPS
           6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
-          2379 # k3s, etcd clients: required if using a "High Availability Embedded etcd" configuration
-          2380 # k3s, etcd peers: required if using a "High Availability Embedded etcd" configuration
 
           222 # temp ssh access
           25565 # minecraft access
@@ -75,7 +73,7 @@
     # Note: This must be true the very first time the cluster is initialized, but must be set to false for subsequent runs.
     clusterInit = false;
     # Might need to be disabled on very first time
-    serverAddr = "https://${config.custom.server."hetzner-1".wireguard-mesh-ip}:6443";
+    serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
       "--flannel-backend=vxlan"
       "--flannel-iface=wg-mesh"
@@ -91,6 +89,7 @@
       "--node-external-ip=${config.custom.server."ovh-1".public-ip-v4},${
         config.custom.server."ovh-1".public-ip-v6
       }"
+      "--advertise-address=${config.custom.server."ovh-1".public-ip-v4}"
       "--tls-san=${config.custom.server."ovh-1".wireguard-mesh-ip}"
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];

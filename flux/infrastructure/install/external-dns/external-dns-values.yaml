@@ -11,6 +11,9 @@ sources:
   - gateway-tlsroute
   - gateway-tcproute
   # - gateway-udproute
+fqdnTemplates:
+  - '{{if ne .Name "home-2.h3rmt.dev"}}{{.Name}}{{end}}'
+  - '{{if or (eq .Name "hetzner-1.h3rmt.dev") (eq .Name "ovh-1.h3rmt.dev")}}{{index .Annotations "external-dns.kubernetes.io/hostname"}}{{end}}'
 managedRecordTypes:
   - A
   - AAAA

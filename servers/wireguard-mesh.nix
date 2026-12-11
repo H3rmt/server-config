@@ -42,6 +42,13 @@ in
 
   networking.firewall = {
     allowedUDPPorts = [ 51821 ];
-    trustedInterfaces = [ "wg-mesh" ];
+    interfaces."wg-mesh" = {
+      allowedTCPPorts = [ 9100 9633 ]
+        ++ lib.optionals (lib.elem hostname [ "hetzner-1" "ovh-1" ]) [
+          2379
+          2380
+        ];
+      allowedUDPPorts = [ 8472 ];
+    };
   };
 }

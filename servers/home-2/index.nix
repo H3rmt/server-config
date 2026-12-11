@@ -68,7 +68,7 @@ in
       "size=large"
     ];
     clusterInit = false;
-    serverAddr = "https://${config.custom.server."hetzner-1".wireguard-mesh-ip}:6443";
+    serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
       "--flannel-iface=wg-mesh"
       "--node-ip=${config.custom.server."home-2".wireguard-mesh-ip}"

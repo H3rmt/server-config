@@ -22,8 +22,6 @@
         80 # Traefik HTTP
         443 # Traefik HTTPS/WebSocket
         6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
-        2379 # k3s, etcd clients: required if using a "High Availability Embedded etcd" configuration
-        2380 # k3s, etcd peers: required if using a "High Availability Embedded etcd" configuration
       ];
       allowedUDPPorts = [
         443 # Traefik HTTP/3
@@ -47,7 +45,7 @@
       "entrance=true"
     ];
     clusterInit = false;
-    serverAddr = "https://${config.custom.server."ovh-1".wireguard-mesh-ip}:6443";
+    serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
       "--flannel-backend=vxlan"
       "--flannel-iface=wg-mesh"
@@ -64,6 +62,7 @@
       "--node-external-ip=${config.custom.server."hetzner-1".public-ip-v4},${
         config.custom.server."hetzner-1".public-ip-v6
       }"
+      "--advertise-address=${config.custom.server."hetzner-1".public-ip-v4}"
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];
   };
