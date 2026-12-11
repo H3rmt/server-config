@@ -13,7 +13,9 @@ nodeSelector:
 
 service:
   spec:
-    ipFamilyPolicy: RequireDualStack
+    # IPv6 pod/service networking is disabled in the cluster.
+    # ipFamilyPolicy: RequireDualStack
+    ipFamilyPolicy: SingleStack
 
 api:
   dashboard: true
