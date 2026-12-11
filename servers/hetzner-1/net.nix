@@ -3,7 +3,7 @@
   systemd.network = {
     enable = true;
     networks."10-eth" = {
-      matchConfig.Name = "eth0";
+      matchConfig.MACAddress = "92:00:07:6f:a1:f0";
       dns = config.custom.nameservers-hetzner;
       address = [
         "${config.custom.server."hetzner-1".public-ip-v4}/32"
@@ -20,10 +20,6 @@
         }
       ];
       linkConfig.RequiredForOnline = "yes";
-    };
-    links."10-eth" = {
-      matchConfig.PermanentMACAddress = "92:00:07:6f:a1:f0";
-      linkConfig.Name = "eth0";
     };
   };
 }

@@ -3,7 +3,7 @@
   systemd.network = {
     enable = true;
     networks."10-eth" = {
-      matchConfig.Name = "eth0";
+      matchConfig.MACAddress = "0c:c4:7a:6b:0d:98";
       dns = config.custom.nameservers;
       address = [
         "${config.custom.server."ovh-1".public-ip-v4}/32"
@@ -20,10 +20,6 @@
         }
       ];
       linkConfig.RequiredForOnline = "yes";
-    };
-    links."10-eth" = {
-      matchConfig.PermanentMACAddress = "0c:c4:7a:6b:0d:98";
-      linkConfig.Name = "eth0";
     };
   };
 }

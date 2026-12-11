@@ -3,7 +3,7 @@
   systemd.network = {
     enable = true;
     networks."10-eth" = {
-      matchConfig.Name = "eth0";
+      matchConfig.MACAddress = "00:16:3c:c6:01:91";
       dns = config.custom.nameservers;
       address = [
         "${config.custom.server."racknerd-1".public-ip-v4}/27"
@@ -15,10 +15,6 @@
         }
       ];
       linkConfig.RequiredForOnline = "yes";
-    };
-    links."10-eth" = {
-      matchConfig.PermanentMACAddress = "00:16:3c:c6:01:91";
-      linkConfig.Name = "eth0";
     };
   };
 }
