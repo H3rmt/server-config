@@ -25,7 +25,7 @@
   };
 
   services.k3s = {
-    enable = false;
+    enable = true;
     tokenFile = config.sops.secrets.k3s-token.path;
     role = "agent";
     nodeName = "${config.networking.hostName}.${config.networking.domain}";

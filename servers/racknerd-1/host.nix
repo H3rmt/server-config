@@ -17,8 +17,9 @@
       enable = true;
       efiSupport = false;
       device = "/dev/vda";
-      timeout = 15;
     };
+    loader.timeout = 15;
+
     # No host-specific always-on kernel modules needed.
     supportedFilesystems = [ "nfs" ];
     kernelModules = [
