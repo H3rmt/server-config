@@ -7,8 +7,8 @@ spec:
   interval: 12h
   url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
   ref:
-    tag: 0.16.3
-    digest: sha256:ff6d96cdd8d7990e62d0d24c8930e96b02b111e98193ce67a3a08cb8792feccf
+    tag: 1.0.1
+    digest: sha256:331f8d76da1e51b9995e99fc27dd6c5c21c7e6854d27ee8accb76397542121a7
 
 ---
 
