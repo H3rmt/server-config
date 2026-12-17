@@ -7,8 +7,8 @@ spec:
   interval: 12h
   url: oci://ghcr.io/traefik/helm/traefik
   ref:
-    tag: 43.1.0
-    digest: sha256:d7379651650a56289b52f3eaaed781e07349175312719e5b3fa260a6f6856a35
+    tag: 43.3.0
+    digest: sha256:ca730af0458d30a9a453eec0a75f6e344058652c755a05e95b59e4f3151206b6
 
 ---
 
