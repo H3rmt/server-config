@@ -42,11 +42,11 @@ let
           exit 1
         fi
 
-        tmux split-window -h -p 20 -t "=$session_name:1.1" -c "$HOME" 'watch -n 15 wg'
+        tmux split-window -h -p 17 -t "=$session_name:1.1" -c "$HOME" 'watch -n 15 wg'
         tmux new-window -d -t "=$session_name:2" -n btop -c "$HOME" btop
         tmux new-window -d -t "=$session_name:3" -n htop -c "$HOME" htop
         tmux new-window -d -t "=$session_name:4" -n root -c "$HOME" 'journalctl -fu k3s'
-        tmux new-window -d -t "=$session_name:4" -n root -c "$HOME"
+        tmux new-window -d -t "=$session_name:5" -n root -c "$HOME"
         tmux select-window -t "=$session_name:1"
       fi
 
