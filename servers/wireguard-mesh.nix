@@ -28,7 +28,7 @@ in
         // lib.optionalAttrs (peer.wireguard-mesh-endpoint != null) {
           Endpoint = "${peer.wireguard-mesh-endpoint}:51821";
         }
-        // lib.optionalAttrs (peer.wireguard-mesh-endpoint == null) {
+        // lib.optionalAttrs (local.wireguard-mesh-endpoint == null) {
           PersistentKeepalive = 25;
         }
       ) peers;
