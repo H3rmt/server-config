@@ -105,8 +105,10 @@ correct infrastructure interface are supplied.
 Set `otbr_enabled: true` on `otbr-pi` to run the native installation tasks.
 Those tasks install Git, clone the repository recursively, run
 `script/bootstrap`, run `script/setup` with `otbr_infra_if_name`, configure
-`OTBR_AGENT_OPTS`, and enable/start `otbr-agent`. The bootstrap and setup steps
-use marker files so a later Ansible run does not rebuild them unnecessarily.
+`OTBR_AGENT_OPTS`, and enable/start `otbr-agent`. Bootstrap is skipped after its
+completion marker is created. When Ansible updates the OTBR checkout to a new
+revision, it reruns `script/setup` to rebuild and install OTBR, then restarts
+`otbr-agent` and `otbr-web`.
 
 The Pi role also manages `/etc/systemd/system/otbr-agent.service.d/txpower.conf`
 and `/usr/local/sbin/otbr-set-txpower`. The `ExecStartPost` helper polls

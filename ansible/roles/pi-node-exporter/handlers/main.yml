@@ -10,6 +10,12 @@
     state: restarted
     daemon_reload: true
 
+- name: Restart OTBR web
+  ansible.builtin.systemd_service:
+    name: otbr-web
+    state: restarted
+    daemon_reload: true
+
 - name: Restart Bluetooth proxy
   ansible.builtin.systemd_service:
     name: bt-proxy

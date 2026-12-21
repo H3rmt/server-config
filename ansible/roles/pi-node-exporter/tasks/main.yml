@@ -37,6 +37,7 @@
     recursive: true
     version: "{{ raspi_otbr_repo_version }}"
     update: true
+  register: raspi_otbr_source
   when: raspi_otbr_enabled | bool
 
 - name: Bootstrap native OTBR dependencies and build
@@ -63,10 +64,14 @@
   ansible.builtin.command:
     cmd: ./script/setup
     chdir: "{{ raspi_otbr_repo_dir }}"
-    creates: "{{ raspi_otbr_repo_dir }}/.ansible-setup-complete"
   environment:
     INFRA_IF_NAME: "{{ raspi_otbr_infra_if_name }}"
-  when: raspi_otbr_enabled | bool
+  when:
+    - raspi_otbr_enabled | bool
+    - raspi_otbr_source.changed
+  notify:
+    - Restart OTBR agent
+    - Restart OTBR web
 
 - name: Mark native OTBR setup complete
   ansible.builtin.file:
