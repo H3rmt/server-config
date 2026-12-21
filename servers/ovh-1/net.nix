@@ -2,8 +2,12 @@
 {
   systemd.network = {
     enable = true;
-    networks."10-eth" = {
+    links."10-main-uplink" = {
       matchConfig.MACAddress = "0c:c4:7a:6b:0d:98";
+      linkConfig.Name = "main-uplink";
+    };
+    networks."10-main-uplink" = {
+      matchConfig.Name = "main-uplink";
       dns = config.custom.nameservers;
       address = [
         "${config.custom.server."ovh-1".public-ip-v4}/32"

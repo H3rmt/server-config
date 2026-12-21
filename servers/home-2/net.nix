@@ -2,8 +2,12 @@
 {
   systemd.network = {
     enable = true;
-    networks."10-eth" = {
+    links."10-main-uplink" = {
       matchConfig.MACAddress = "30:9c:23:ce:db:65";
+      linkConfig.Name = "main-uplink";
+    };
+    networks."10-main-uplink" = {
+      matchConfig.Name = "main-uplink";
       dns = config.custom.nameservers;
       address = [
         "192.168.187.12/32"

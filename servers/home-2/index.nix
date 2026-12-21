@@ -26,7 +26,7 @@ in
   networking.firewall = {
     enable = true;
     rejectPackets = true;
-    interfaces."eth0" = {
+    interfaces."main-uplink" = {
       allowedTCPPorts = [ ];
       allowedUDPPorts = [
         5353 # mDNS

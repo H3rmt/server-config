@@ -32,7 +32,7 @@ spec:
             - name: DEVICE
               value: "/dev/ttyUSB0"
             - name: BACKBONE_IF
-              value: "enp3s0"
+              value: "main-uplink"
             - name: NAT64
               value: "1"
             - name: OTBR_WEB_PORT
@@ -60,7 +60,7 @@ spec:
             - name: PRODUCTION_MODE
               value: "1"
             - name: PRIMARY_INTERFACE
-              value: "enp3s0"
+              value: "main-uplink"
       volumes:
         - name: otbr-data
           persistentVolumeClaim:

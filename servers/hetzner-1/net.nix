@@ -2,8 +2,12 @@
 {
   systemd.network = {
     enable = true;
-    networks."10-eth" = {
+    links."10-main-uplink" = {
       matchConfig.MACAddress = "92:00:07:6f:a1:f0";
+      linkConfig.Name = "main-uplink";
+    };
+    networks."10-main-uplink" = {
+      matchConfig.Name = "main-uplink";
       dns = config.custom.nameservers-hetzner;
       address = [
         "${config.custom.server."hetzner-1".public-ip-v4}/32"

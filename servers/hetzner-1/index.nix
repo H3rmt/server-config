@@ -16,7 +16,7 @@
   networking.firewall = {
     enable = true;
     rejectPackets = true;
-    interfaces."eth0" = {
+    interfaces."main-uplink" = {
       allowedTCPPorts = [
         80 # Traefik HTTP
         443 # Traefik HTTPS/WebSocket
