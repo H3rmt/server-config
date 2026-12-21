@@ -1,29 +1,7 @@
 kind: CronJob
-schedule: "0 */6 * * *"
+schedule: "0 * * * *"
+timeZone: "Europe/Berlin"
 startingDeadlineSeconds: 300
 successfulJobsHistoryLimit: 1
-failedJobsHistoryLimit: 1
 activeDeadlineSeconds: 300
-
-deschedulerPolicy:
-  maxNoOfPodsToEvictTotal: 1
-  profiles:
-    - name: default
-      pluginConfig:
-        - name: DefaultEvictor
-          args:
-            podProtections:
-              # Keep local-storage and PVC-backed workloads in place.
-              defaultDisabled: []
-              extraEnabled:
-                - PodsWithPVC
-        - name: RemoveDuplicates
-      plugins:
-        balance:
-          disabled:
-            - "*"
-          enabled:
-            - RemoveDuplicates
-        deschedule:
-          disabled:
-            - "*"
+serviceMonitor.enabled: true
