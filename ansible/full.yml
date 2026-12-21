@@ -3,7 +3,7 @@
 - name: Install the lightweight Pi exporter and otbr
   hosts: 192.168.187.15
   roles:
-    - pi-node-exporter
+    - raspi
 
 - name: Install the receiver and renderer health exporter
   hosts: 192.168.187.16
@@ -18,4 +18,4 @@
     - name: Gather receiver facts after Python bootstrap
       ansible.builtin.setup:
   roles:
-    - receiver-exporter
+    - receiver
