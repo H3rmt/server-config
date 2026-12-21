@@ -16,6 +16,42 @@ let
       builtins.attrValues zfsCompatibleKernelPackages
     )
   );
+  tmuxWorkspace = pkgs.writeShellApplication {
+    name = "tmux-workspace";
+    runtimeInputs = [ pkgs.tmux ];
+    text = ''
+      if [[ $# -ne 1 || ! "$1" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+        echo "Usage: tmux-workspace SESSION_NAME" >&2
+        exit 2
+      fi
+
+      session_name="$1"
+      project_dir="$HOME/server-config"
+
+      if ! tmux has-session -t "=$session_name" 2>/dev/null; then
+        if [[ ! -d "$project_dir" ]]; then
+          echo "Expected project directory does not exist: $project_dir" >&2
+          exit 1
+        fi
+
+        if ! tmux new-session -d -s "$session_name" -n server-config -c "$project_dir"; then
+          # Another connection may have created this session at the same time.
+          if tmux has-session -t "=$session_name" 2>/dev/null; then
+            exec tmux attach-session -t "=$session_name"
+          fi
+          exit 1
+        fi
+
+        tmux split-window -h -p 20 -t "=$session_name:1.1" -c "$HOME" 'watch -n 15 wg'
+        tmux new-window -d -t "=$session_name:2" -n btop -c "$HOME" btop
+        tmux new-window -d -t "=$session_name:3" -n htop -c "$HOME" htop
+        tmux new-window -d -t "=$session_name:4" -n root -c "$HOME"
+        tmux select-window -t "=$session_name:1"
+      fi
+
+      exec tmux attach-session -t "=$session_name"
+    '';
+  };
 in
 {
   nixpkgs.config.allowUnfree = true;
@@ -174,6 +210,7 @@ in
     btop
     htop
     tmux
+    tmuxWorkspace
     fail2ban
     curl
     wget

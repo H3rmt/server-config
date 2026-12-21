@@ -27,6 +27,26 @@ nixos-rebuild build --flake '/root/server-config/servers#'
 mv /etc/nixos /etc/nixos-old
 ```
 
+## Tmux SSH workspaces
+
+`tmux-workspace SESSION_NAME` attaches to an existing named session or creates
+the default workspace on first connection. The first window starts in
+`~/server-config` with an 80/20 left/right split; the right pane runs
+`watch -n 15 wg`. Windows 2 and 3 run `btop` and `htop`, and window 4 is a root
+shell in `/root`.
+
+Use it as an SSH remote command and choose a session name in `~/.ssh/config`:
+
+```sshconfig
+Host server.tmux
+    HostName server.example.net
+    RequestTTY yes
+    RemoteCommand tmux-workspace server
+```
+
+Then connect with `ssh server.tmux`. The helper is installed by the NixOS
+configuration; rebuild the target before using it.
+
 ## NixOS pre-commit build check
 
 The pre-commit hook builds all NixOS configurations before allowing a commit.
