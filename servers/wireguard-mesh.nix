@@ -28,7 +28,7 @@ in
         // lib.optionalAttrs (peer.wireguard-mesh-endpoint != null) {
           Endpoint = "${peer.wireguard-mesh-endpoint}:51821";
         }
-        // lib.optionalAttrs (hostname == "home-2") {
+        // lib.optionalAttrs (peer.wireguard-mesh-endpoint == null) {
           PersistentKeepalive = 25;
         }
       ) peers;
@@ -42,13 +42,6 @@ in
 
   networking.firewall = {
     allowedUDPPorts = [ 51821 ];
-    interfaces."wg-mesh" = {
-      allowedTCPPorts = [ 9100 9633 ]
-        ++ lib.optionals (lib.elem hostname [ "hetzner-1" "ovh-1" ]) [
-          2379
-          2380
-        ];
-      allowedUDPPorts = [ 8472 ];
-    };
+    trustedInterfaces = [ "wg-mesh" ];
   };
 }

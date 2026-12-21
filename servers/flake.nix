@@ -49,6 +49,7 @@
               ./config.nix
               ./secrets.nix
               ./base.nix
+              ./wireguard-mesh.nix
               ./ovh-1/index.nix
               sops-nix.nixosModules.sops
             ];
@@ -60,6 +61,7 @@
               ./config.nix
               ./secrets.nix
               ./base.nix
+              ./wireguard-mesh.nix
               ./home-2/index.nix
               sops-nix.nixosModules.sops
             ];
@@ -71,6 +73,7 @@
               ./config.nix
               ./secrets.nix
               ./base.nix
+              ./wireguard-mesh.nix
               ./hetzner-1/index.nix
               sops-nix.nixosModules.sops
             ];
@@ -82,6 +85,7 @@
               ./config.nix
               ./secrets.nix
               ./base.nix
+              ./wireguard-mesh.nix
               ./racknerd-1/index.nix
               sops-nix.nixosModules.sops
             ];

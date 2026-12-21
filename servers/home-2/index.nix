@@ -18,7 +18,6 @@ in
     ./net.nix
     ./host.nix
     ./secrets.nix
-    ../wireguard-mesh.nix
   ];
 
   networking.nftables.enable = true;
