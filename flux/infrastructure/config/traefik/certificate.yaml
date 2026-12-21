@@ -49,8 +49,8 @@ spec:
     - monitor.h3rmt.dev
     - '*.monitor.h3rmt.dev'
 
-# ---
-#
+---
+
 # apiVersion: cert-manager.io/v1
 # kind: Certificate
 # metadata:
@@ -66,17 +66,17 @@ spec:
 #     - '*.home.h3rmt.dev'
 #
 # ---
-#
-# apiVersion: cert-manager.io/v1
-# kind: Certificate
-# metadata:
-#   name: ai-h3rmt-dev-tls
-#   namespace: kube-system
-# spec:
-#   secretName: ai-h3rmt-dev-tls
-#   issuerRef:
-#     name: letsencrypt-prod
-#     kind: ClusterIssuer
-#   dnsNames:
-#     - ai.h3rmt.dev
-#     - '*.ai.h3rmt.dev'
+
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ai-h3rmt-dev-tls
+  namespace: kube-system
+spec:
+  secretName: ai-h3rmt-dev-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - ai.h3rmt.dev
+    - '*.ai.h3rmt.dev'
