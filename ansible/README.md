@@ -33,6 +33,15 @@ creating a second Prometheus.
    ansible-playbook -i ansible/inventory/hosts.yml ansible/site.yml
    ```
 
+To update installed packages on both devices, run the separate update playbook:
+
+```sh
+ansible-playbook -i ansible/inventory/hosts.yml ansible/update.yml
+```
+
+It uses a safe APT upgrade on the Pi and upgrades packages reported by `opkg`
+on the receiver. It does not reboot either device.
+
 The Pi play installs the distribution `prometheus-node-exporter` package and
 binds it to the configured LAN address. The receiver play installs a small
 Python standard-library exporter. It does not assume a Python version,

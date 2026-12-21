@@ -114,6 +114,10 @@ in
     isSystemUser = true;
   };
 
+  programs.fish.enable = true;
+  programs.fzf.keybindings = true;
+  users.defaultUserShell = pkgs.fish;
+
   programs.tmux = {
     enable = true;
     baseIndex = 1;

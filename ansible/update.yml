@@ -1,0 +1,29 @@
+#!/usr/bin/env -S ansible-playbook -i ./inventory/hosts.yml --diff
+---
+- name: Update Raspberry Pi packages
+  hosts: 192.168.187.15
+  gather_facts: false
+  tasks:
+    - name: Refresh APT cache and upgrade installed packages
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+
+- name: Update receiver packages
+  hosts: 192.168.187.16
+  gather_facts: false
+  tasks:
+    - name: Refresh opkg package indexes
+      ansible.builtin.raw: opkg update
+      changed_when: false
+
+    - name: Upgrade available receiver packages
+      ansible.builtin.raw: |
+        packages="$(opkg list-upgradable | awk '{print $1}')"
+        if [ -n "$packages" ]; then
+          opkg upgrade $packages
+        else
+          echo "No package upgrades available."
+        fi
+      register: receiver_package_upgrade
+      changed_when: "'No package upgrades available.' not in receiver_package_upgrade.stdout"
