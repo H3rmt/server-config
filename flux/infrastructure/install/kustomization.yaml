@@ -8,4 +8,5 @@ resources:
   - operators
   - external-dns
   - multus
+  - descheduler
   - nvidia.yaml
