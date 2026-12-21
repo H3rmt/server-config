@@ -61,7 +61,7 @@
       "--node-external-ip=${config.custom.server."hetzner-1".public-ip-v4},${
         config.custom.server."hetzner-1".public-ip-v6
       }"
-      "--advertise-address=${config.custom.server."hetzner-1".public-ip-v4}"
+      "--advertise-address=${config.custom.server."hetzner-1".wireguard-mesh-ip}"
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];
   };

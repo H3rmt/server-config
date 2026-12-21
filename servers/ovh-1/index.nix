@@ -88,7 +88,7 @@
       "--node-external-ip=${config.custom.server."ovh-1".public-ip-v4},${
         config.custom.server."ovh-1".public-ip-v6
       }"
-      "--advertise-address=${config.custom.server."ovh-1".public-ip-v4}"
+      "--advertise-address=${config.custom.server."ovh-1".wireguard-mesh-ip}"
       "--tls-san=${config.custom.server."ovh-1".wireguard-mesh-ip}"
       "--kube-controller-manager-arg=node-eviction-rate=0.5"
     ];
