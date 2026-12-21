@@ -69,7 +69,6 @@ in
     clusterInit = false;
     serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
-      "--flannel-backend=vxlan"
       "--flannel-iface=wg-mesh"
       "--node-ip=${config.custom.server."home-2".wireguard-mesh-ip}"
     ];
