@@ -24,12 +24,10 @@ in
         {
           PublicKey = peer.wireguard-mesh-public-key;
           AllowedIPs = [ "${peer.wireguard-mesh-ip}/32" ];
+          PersistentKeepalive = 25;
         }
         // lib.optionalAttrs (peer.wireguard-mesh-endpoint != null) {
           Endpoint = "${peer.wireguard-mesh-endpoint}:51821";
-        }
-        // lib.optionalAttrs (local.wireguard-mesh-endpoint == null) {
-          PersistentKeepalive = 25;
         }
       ) peers;
     };
