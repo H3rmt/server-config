@@ -11,11 +11,6 @@ spec:
   dnsNames:
     - h3rmt.dev
     - '*.h3rmt.dev'
-    # remove over time
-    - "*.infra.h3rmt.dev"
-    - "*.monitor.h3rmt.dev"
-    - "*.home.h3rmt.dev"
-    - "*.ai.h3rmt.dev"
 
 ---
 
@@ -51,21 +46,21 @@ spec:
 
 ---
 
-# apiVersion: cert-manager.io/v1
-# kind: Certificate
-# metadata:
-#   name: home-h3rmt-dev-tls
-#   namespace: kube-system
-# spec:
-#   secretName: home-h3rmt-dev-tls
-#   issuerRef:
-#     name: letsencrypt-prod
-#     kind: ClusterIssuer
-#   dnsNames:
-#     - home.h3rmt.dev
-#     - '*.home.h3rmt.dev'
-#
-# ---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: home-h3rmt-dev-tls
+  namespace: kube-system
+spec:
+  secretName: home-h3rmt-dev-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - home.h3rmt.dev
+    - '*.home.h3rmt.dev'
+
+---
 
 apiVersion: cert-manager.io/v1
 kind: Certificate
