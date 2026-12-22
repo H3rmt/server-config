@@ -1,4 +1,86 @@
 ---
+- name: Install WireGuard tools
+  ansible.builtin.apt:
+    name: wireguard-tools
+    state: present
+    update_cache: true
+
+- name: Ensure WireGuard configuration directory exists
+  ansible.builtin.file:
+    path: /etc/wireguard
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Generate WireGuard private key if absent
+  ansible.builtin.shell:
+    cmd: umask 077 && wg genkey > {{ raspi_wireguard_private_key_path | quote }}
+    creates: "{{ raspi_wireguard_private_key_path }}"
+
+- name: Set WireGuard private key permissions
+  ansible.builtin.file:
+    path: "{{ raspi_wireguard_private_key_path }}"
+    owner: root
+    group: root
+    mode: '0600'
+
+- name: Read WireGuard private key for interface configuration
+  ansible.builtin.command:
+    cmd: cat {{ raspi_wireguard_private_key_path | quote }}
+  register: raspi_wireguard_private_key
+  changed_when: false
+  no_log: true
+
+- name: Read Raspberry Pi WireGuard public key
+  ansible.builtin.command:
+    cmd: wg pubkey
+    stdin: "{{ raspi_wireguard_private_key.stdout }}"
+  register: raspi_wireguard_public_key
+  changed_when: false
+
+- name: Show Raspberry Pi WireGuard public key for mesh peer configuration
+  ansible.builtin.debug:
+    msg: "Raspberry Pi WireGuard public key: {{ raspi_wireguard_public_key.stdout }}"
+
+- name: Configure WireGuard mesh interface
+  ansible.builtin.template:
+    src: wg-mesh.conf.j2
+    dest: /etc/wireguard/wg-mesh.conf
+    owner: root
+    group: root
+    mode: '0600'
+  diff: false
+  no_log: true
+  notify: Restart WireGuard mesh
+
+- name: Enable and start WireGuard mesh
+  ansible.builtin.systemd_service:
+    name: wg-quick@wg-mesh
+    enabled: true
+    state: started
+
+- name: Ensure node exporter WireGuard drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/prometheus-node-exporter.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Ensure node exporter waits for the WireGuard interface
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/prometheus-node-exporter.service.d/wireguard.conf
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      # Managed by server-config/ansible.
+      [Unit]
+      Requires=wg-quick@wg-mesh.service
+      After=wg-quick@wg-mesh.service
+  notify: Restart node exporter
+
 - name: Install the distribution node exporter
   ansible.builtin.apt:
     name: prometheus-node-exporter

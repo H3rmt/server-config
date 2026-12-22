@@ -43,7 +43,7 @@ It uses a safe APT upgrade on the Pi and upgrades packages reported by `opkg`
 on the receiver. It does not reboot either device.
 
 The Pi play installs the distribution `prometheus-node-exporter` package and
-binds it to the configured LAN address. The receiver play installs a small
+binds it to the configured address. The receiver play installs a small
 Python standard-library exporter. It does not assume a Python version,
 architecture, exporter binary, or init system beyond checking what is
 available. For this receiver, which uses classic SysV init and `/etc/rc3.d`,
@@ -168,6 +168,42 @@ configured BlueZ package and kernel must still meet bt-proxy's minimum versions
 `raspi_bt_proxy_bind_address`. Home Assistant should discover it through mDNS
 under **Settings > Devices & services**; if it does not, add it through the
 ESPHome integration using the Pi's LAN address and configured TCP port.
+
+## Raspberry Pi WireGuard mesh
+
+The Pi role installs `wireguard-tools`, generates a persistent private key on
+the Pi, configures `wg-mesh` at `10.41.0.5/24`, and starts it with
+`wg-quick@wg-mesh`. The private key stays on the Pi. The playbook prints the
+corresponding public key; replace the empty `wireguard-mesh-public-key` for the
+already-reserved `raspi` entry in `custom.server` in `servers/config.nix` so the
+NixOS mesh nodes accept the Pi:
+
+```nix
+"raspi" = {
+  wireguard-mesh-ip = "10.41.0.5";
+  wireguard-mesh-public-key = "<public key printed by Ansible>";
+  wireguard-mesh-endpoint = null;
+};
+```
+
+Then deploy the updated NixOS configuration to all four mesh nodes and rerun
+the Pi play. Its node exporter binds to `10.41.0.5:9100` and is ordered after
+the WireGuard interface, ready to be added to the `node-exporter` scrape job.
+The configured public endpoints let the Pi initiate tunnels to `hetzner-1`,
+`ovh-1`, and `racknerd-1`. `home-2` has no public endpoint, so direct Pi-to-
+`home-2` connectivity additionally requires a reachable endpoint for that peer
+(for example, its LAN address if the Pi and `home-2` share a network).
+
+Apply the Pi role with:
+
+```sh
+ansible-playbook -i ansible/inventory/hosts.yml ansible/full.yml --limit 192.168.187.15
+```
+
+Once the peer key is deployed, verify the tunnel with `wg show wg-mesh` on the
+Pi and test `ping 10.41.0.1` (and the other reachable peer addresses). The
+WireGuard IP is statically assigned; WireGuard does not use DHCP to allocate
+mesh addresses.
 
 Reapply the Pi play after changing the Bluetooth configuration:
 

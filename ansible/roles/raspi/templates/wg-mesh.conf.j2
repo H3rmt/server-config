@@ -1,0 +1,16 @@
+# Managed by server-config/ansible.
+[Interface]
+Address = {{ raspi_wireguard_address }}
+PrivateKey = {{ raspi_wireguard_private_key.stdout }}
+
+{% for peer in raspi_wireguard_peers %}
+[Peer]
+# {{ peer.name }}
+PublicKey = {{ peer.public_key }}
+AllowedIPs = {{ peer.address }}
+{% if peer.endpoint | default('') | length > 0 %}
+Endpoint = {{ peer.endpoint }}
+{% endif %}
+PersistentKeepalive = 25
+
+{% endfor %}

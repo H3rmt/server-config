@@ -67,6 +67,10 @@
           wireguard-mesh-ip = "10.41.0.4";
           wireguard-mesh-public-key = "ACmIiBPx5VvF/00f3fw437ldpjCsonXFBF9OVAOioXE=";
         };
+        "raspi" = {
+          wireguard-mesh-ip = "10.41.0.5";
+          wireguard-mesh-public-key = "gHOGJBa6YxnJ3ktVHrlGjaEW0/f5zD9d5Ay5sKJcqVo=";
+        };
         "hetzner-1" = {
           public-ip-v4 = "167.235.249.79";
           public-ip-v6 = "2a01:4f8:c014:532f::1";

@@ -1,8 +1,14 @@
 ---
+- name: Restart WireGuard mesh
+  ansible.builtin.systemd_service:
+    name: wg-quick@wg-mesh
+    state: restarted
+
 - name: Restart node exporter
-  ansible.builtin.service:
+  ansible.builtin.systemd_service:
     name: prometheus-node-exporter
     state: restarted
+    daemon_reload: true
 
 - name: Restart OTBR agent
   ansible.builtin.systemd_service:
