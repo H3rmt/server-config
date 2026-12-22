@@ -81,6 +81,11 @@ in
       node = {
         enable = true;
       };
+      wireguard = {
+        enable = true;
+        interfaces = [ "wg-mesh" ];
+        latestHandshakeDelay = true;
+      };
     };
     openssh = {
       enable = true;
