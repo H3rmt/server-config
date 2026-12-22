@@ -7,8 +7,18 @@ walk(
 )
 | del(.__inputs, .__elements)
 | .templating.list |= map(select(.name != "query0"))
-| .panels[].targets[] |= (
-    if .legendFormat? == "{{allowed_ips}}" then
-      .legendFormat = "{{instance}} - {{allowed_ips}}"
-    else . end
+| def add_peer_label:
+    reduce [
+      ["10\\.41\\.0\\.1/32", "hetzner-1"],
+      ["10\\.41\\.0\\.2/32", "ovh-1"],
+      ["10\\.41\\.0\\.3/32", "racknerd-1"],
+      ["10\\.41\\.0\\.4/32", "home-2"]
+    ][] as $peer (
+      .;
+      "label_replace(\(.), \"peer\", \"\($peer[1])\", \"allowed_ips\", \"\($peer[0])\")"
+    );
+  .panels[].targets[] |= (
+    .expr |= add_peer_label
+    | .editorMode = "code"
+    | .legendFormat = "{{instance}} -> {{peer}}"
   )
