@@ -11,6 +11,6 @@ AllowedIPs = {{ peer.address }}
 {% if peer.endpoint | default('') | length > 0 %}
 Endpoint = {{ peer.endpoint }}
 {% endif %}
-PersistentKeepalive = 25
+PersistentKeepalive = 120
 
 {% endfor %}

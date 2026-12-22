@@ -130,7 +130,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "label_replace(label_replace(label_replace(label_replace(rate(wireguard_received_bytes_total[$__rate_interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.4/32\")",
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(rate(wireguard_received_bytes_total[$__rate_interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\.41\\.0\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\.41\\.0\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\.41\\.0\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\.41\\.0\\.4/32\"), \"peer\", \"raspi-1\", \"allowed_ips\", \"10\\.41\\.0\\.5/32\")",
           "format": "heatmap",
           "instant": false,
           "interval": "",
@@ -238,7 +238,7 @@
             "uid": "victoria-metrics-prometheus"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(label_replace(rate( wireguard_received_bytes_total[$__rate_interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.4/32\")",
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(rate( wireguard_received_bytes_total[$__rate_interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\.41\\.0\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\.41\\.0\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\.41\\.0\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\.41\\.0\\.4/32\"), \"peer\", \"raspi-1\", \"allowed_ips\", \"10\\.41\\.0\\.5/32\")",
           "legendFormat": "{{instance}} -> {{peer}}",
           "range": true,
           "refId": "A"
@@ -343,7 +343,7 @@
             "uid": "victoria-metrics-prometheus"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(label_replace(rate(wireguard_sent_bytes_total[$__rate_interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.4/32\")",
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(rate(wireguard_sent_bytes_total[$__rate_interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\.41\\.0\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\.41\\.0\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\.41\\.0\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\.41\\.0\\.4/32\"), \"peer\", \"raspi-1\", \"allowed_ips\", \"10\\.41\\.0\\.5/32\")",
           "legendFormat": "{{instance}} -> {{peer}}",
           "range": true,
           "refId": "A"
@@ -414,7 +414,7 @@
             "uid": "victoria-metrics-prometheus"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(label_replace(wireguard_latest_handshake_delay_seconds, \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\\\.41\\\\.0\\\\.4/32\")",
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(wireguard_latest_handshake_delay_seconds, \"peer\", \"hetzner-1\", \"allowed_ips\", \"10\\.41\\.0\\.1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10\\.41\\.0\\.2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10\\.41\\.0\\.3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10\\.41\\.0\\.4/32\"), \"peer\", \"raspi-1\", \"allowed_ips\", \"10\\.41\\.0\\.5/32\")",
           "legendFormat": "{{instance}} -> {{peer}}",
           "range": true,
           "refId": "A"
