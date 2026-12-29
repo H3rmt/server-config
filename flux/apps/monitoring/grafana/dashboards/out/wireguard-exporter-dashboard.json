@@ -360,7 +360,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "continuous-GrYlRd"
+            "mode": "thresholds"
           },
           "custom": {
             "fillOpacity": 70,
@@ -376,8 +376,24 @@
                 "value": null
               },
               {
+                "color": "yellow",
+                "value": 200
+              },
+              {
+                "color": "orange",
+                "value": 600
+              },
+              {
                 "color": "red",
-                "value": 80
+                "value": 1800
+              },
+              {
+                "color": "dark-red",
+                "value": 3600
+              },
+              {
+                "color": "gray",
+                "value": 31536000
               }
             ]
           }

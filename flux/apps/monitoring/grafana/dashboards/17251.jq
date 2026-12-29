@@ -24,5 +24,16 @@ walk(
     | .legendFormat = "{{instance}} -> {{peer}}"
   )
 | .panels[] |= (
-    if .title == "Latest Handshakes (Seconds)" then .options.showValue = "never" else . end
+    if .title == "Latest Handshakes (Seconds)" then
+      .options.showValue = "never"
+      | .fieldConfig.defaults.color = {mode: "thresholds"}
+      | .fieldConfig.defaults.thresholds.steps = [
+          {color: "green", value: null},
+          {color: "yellow", value: 200},
+          {color: "orange", value: 600},
+          {color: "red", value: 1800},
+          {color: "dark-red", value: 3600},
+          {color: "gray", value: 31536000}
+        ]
+    else . end
   )
