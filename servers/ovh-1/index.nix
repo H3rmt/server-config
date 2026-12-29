@@ -15,34 +15,32 @@
   networking.firewall = {
     enable = true;
     rejectPackets = true;
-    interfaces = {
-      eno1 = {
-        allowedTCPPorts = [
-          80 # Traefik HTTP
-          443 # Traefik HTTPS
-          6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
+    interfaces."main-uplink" = {
+      allowedTCPPorts = [
+        80 # Traefik HTTP
+        443 # Traefik HTTPS
+        6443 # k3s: required so that pods can reach the API server (running on port 6443 by default)
 
-          222 # temp ssh access
-          25565 # minecraft access
-          8443 # incus webui
-          8100 # minecraft webui
-        ];
-        allowedUDPPorts = [
-          443 # Traefik HTTP/3
+        222 # temp ssh access
+        25565 # minecraft access
+        8443 # incus webui
+        8100 # minecraft webui
+      ];
+      allowedUDPPorts = [
+        443 # Traefik HTTP/3
 
-          25565 # minecraft voice mod access
-        ];
-      };
-      incusbr0 = {
-        allowedTCPPorts = [
-          53
-          67
-        ];
-        allowedUDPPorts = [
-          53
-          67
-        ];
-      };
+        25565 # minecraft voice mod access
+      ];
+    };
+    interfaces."incusbr0" = {
+      allowedTCPPorts = [
+        53
+        67
+      ];
+      allowedUDPPorts = [
+        53
+        67
+      ];
     };
     trustedInterfaces = [
       "cni0"
