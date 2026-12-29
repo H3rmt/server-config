@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/H3rmt/alpine-tor/refs/heads/main/charts/tor-relay/values.schema.json
 
+nameOverride: ovh
 relay:
   mode: middle
-  nickname: "ovhbridge"
+  nickname: "ovhmiddle"
   contactInfo: enrico@h3rmt.dev
   orPort: 9001
   hostPort: true
