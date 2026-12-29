@@ -10,6 +10,7 @@ spec:
     name: github
   image: ghcr.io/renovatebot/renovate:latest
   parallelism: 3
+  dnsPolicy: Default
   discoveryFilters:
     - "h3rmt/*"
   affinity:
@@ -40,6 +41,8 @@ spec:
   extraEnv:
     - name: LOG_LEVEL
       value: "debug"
+    - name: NODE_OPTIONS
+      value: "--dns-result-order=ipv4first"
   githubAppReference:
     secretName: renovate-app-config
     appIdSecretKey: APP_ID

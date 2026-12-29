@@ -101,10 +101,10 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: renovate
+  name: tor-relay
   namespace: flux-system
 spec:
-  path: ./flux/apps/renovate
+  path: ./flux/apps/tor-relay
   interval: 2m
   retryInterval: 1m
   timeout: 5m
@@ -123,14 +123,13 @@ spec:
 
 ---
 
-# Retain the original Open WebUI PVC in its old namespace; the workload now lives under ai.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: open-webui
+  name: renovate
   namespace: flux-system
 spec:
-  path: ./flux/apps/open-webui
+  path: ./flux/apps/renovate
   interval: 2m
   retryInterval: 1m
   timeout: 5m
@@ -167,7 +166,6 @@ spec:
   dependsOn:
     - name: infrastructure-config
     - name: pocket-id
-    - name: open-webui
   decryption:
     provider: sops
     secretRef:

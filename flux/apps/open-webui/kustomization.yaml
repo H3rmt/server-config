@@ -1,6 +1,0 @@
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-resources:
-  # Temporary retention for the original volume after Open WebUI moves to ai.
-  - namespace.yaml
-  - pvc.yaml
