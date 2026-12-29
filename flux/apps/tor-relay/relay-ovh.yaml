@@ -1,15 +1,3 @@
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: tor
-  namespace: flux-system
-spec:
-  interval: 12h
-  url: oci://ghcr.io/h3rmt/charts/tor-relay
-  ref:
-    tag: 0.0.7
----
-
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:

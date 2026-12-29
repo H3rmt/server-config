@@ -1,9 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/H3rmt/alpine-tor/refs/heads/main/charts/tor-relay/values.schema.json
 
 relay:
-  mode: bridge
+  mode: middle
   nickname: "ovhbridge"
   contactInfo: enrico@h3rmt.dev
+  orPort: 9001
+  hostPort: true
+  family:
+    familyId: "j7cgqm/59gbDHJjKQCUCIItA/gKO44F1CN8SgZwtkmU"
+    existingSecret: "tor-family-key"
 
 nodeSelector:
   kubernetes.io/hostname: ovh-1.h3rmt.dev

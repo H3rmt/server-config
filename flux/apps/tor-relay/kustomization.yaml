@@ -2,7 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - namespace.yaml
+  - repo.yaml
+  - secret-family-key.enc.yaml
   - relay-ovh.yaml
+  - relay-racknerd.yaml
 generatorOptions:
   disableNameSuffixHash: true
   labels:
@@ -12,3 +15,7 @@ configMapGenerator:
     namespace: tor
     files:
       - values.yaml=tor-ovh-values.yaml
+  - name: tor-racknerd-values
+    namespace: tor
+    files:
+      - values.yaml=tor-racknerd-values.yaml
