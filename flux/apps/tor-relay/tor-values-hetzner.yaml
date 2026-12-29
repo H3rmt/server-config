@@ -1,19 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/H3rmt/alpine-tor/refs/heads/main/charts/tor-relay/values.schema.json
 
-nameOverride: racknerd
+nameOverride: hetzner
 relay:
-  mode: bridge
-  nickname: "racknerdbridge"
+  mode: middle
+  nickname: "hetznermiddle"
   contactInfo: enrico@h3rmt.dev
   orPort: 9001
-  ptPort: 8000
   hostPort: true
   family:
     familyId: "j7cgqm/59gbDHJjKQCUCIItA/gKO44F1CN8SgZwtkmU"
     existingSecret: "tor-family-key"
 
 nodeSelector:
-  kubernetes.io/hostname: racknerd-1.h3rmt.dev
+  kubernetes.io/hostname: hetzner-1.h3rmt.dev
 
 metrics:
   enabled: true
