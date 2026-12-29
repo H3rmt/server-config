@@ -64,7 +64,7 @@ configMapGenerator:
   - name: tor-exporter
     namespace: monitoring
     files:
-      - custom/tor.json
+      - out/tor.json
     options:
       labels:
         grafana_dashboard: "1"
