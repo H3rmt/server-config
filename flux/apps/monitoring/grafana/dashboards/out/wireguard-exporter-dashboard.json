@@ -400,7 +400,7 @@
         },
         "mergeValues": true,
         "rowHeight": 0.9,
-        "showValue": "auto",
+        "showValue": "never",
         "tooltip": {
           "mode": "single",
           "sort": "none"
@@ -414,15 +414,14 @@
             "uid": "victoria-metrics-prometheus"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(wireguard_latest_handshake_delay_seconds, \"peer\", \"hetzner-1\", \"allowed_ips\", \"10[.]41[.]0[.]1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10[.]41[.]0[.]2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10[.]41[.]0[.]3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10[.]41[.]0[.]4/32\"), \"peer\", \"raspi-1\", \"allowed_ips\", \"10[.]41[.]0[.]5/32\")",
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(last_over_time(wireguard_latest_handshake_delay_seconds[$__interval]), \"peer\", \"hetzner-1\", \"allowed_ips\", \"10[.]41[.]0[.]1/32\"), \"peer\", \"ovh-1\", \"allowed_ips\", \"10[.]41[.]0[.]2/32\"), \"peer\", \"racknerd-1\", \"allowed_ips\", \"10[.]41[.]0[.]3/32\"), \"peer\", \"home-2\", \"allowed_ips\", \"10[.]41[.]0[.]4/32\"), \"peer\", \"raspi-1\", \"allowed_ips\", \"10[.]41[.]0[.]5/32\")",
           "legendFormat": "{{instance}} -> {{peer}}",
           "range": true,
           "refId": "A"
         }
       ],
       "title": "Latest Handshakes (Seconds)",
-      "type": "state-timeline",
-      "interval": "2m"
+      "type": "state-timeline"
     }
   ],
   "schemaVersion": 37,

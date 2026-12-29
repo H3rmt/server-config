@@ -2,7 +2,7 @@ walk(
   if type == "object" and .uid? == "${DS_PROMETHEUS}" then
     .uid = "victoria-metrics-prometheus"
   elif type == "object" and (.expr? | type) == "string" then
-    .expr |= gsub("rate\\(wireguard_latest_handshake_seconds\\[\\$__rate_interval\\]\\)"; "wireguard_latest_handshake_delay_seconds")
+    .expr |= gsub("rate\\(wireguard_latest_handshake_seconds\\[\\$__rate_interval\\]\\)"; "last_over_time(wireguard_latest_handshake_delay_seconds[$__interval])")
   else . end
 )
 | del(.__inputs, .__elements)
@@ -24,5 +24,5 @@ walk(
     | .legendFormat = "{{instance}} -> {{peer}}"
   )
 | .panels[] |= (
-    if .title == "Latest Handshakes (Seconds)" then .interval = "2m" else . end
+    if .title == "Latest Handshakes (Seconds)" then .options.showValue = "never" else . end
   )
