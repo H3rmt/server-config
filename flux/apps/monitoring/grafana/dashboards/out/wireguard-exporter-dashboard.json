@@ -421,7 +421,8 @@
         }
       ],
       "title": "Latest Handshakes (Seconds)",
-      "type": "state-timeline"
+      "type": "state-timeline",
+      "interval": "2m"
     }
   ],
   "schemaVersion": 37,

@@ -23,3 +23,6 @@ walk(
     | .editorMode = "code"
     | .legendFormat = "{{instance}} -> {{peer}}"
   )
+| .panels[] |= (
+    if .title == "Latest Handshakes (Seconds)" then .interval = "2m" else . end
+  )
