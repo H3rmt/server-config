@@ -11,4 +11,4 @@ spec:
     namespace: flux-system
   valuesFrom:
     - kind: ConfigMap
-      name: tor-ovh-values
+      name: tor-values-ovh

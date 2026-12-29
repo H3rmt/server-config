@@ -6,16 +6,21 @@ resources:
   - secret-family-key.enc.yaml
   - relay-ovh.yaml
   - relay-racknerd.yaml
+  - relay-hetzner.yaml
 generatorOptions:
   disableNameSuffixHash: true
   labels:
     reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
-  - name: tor-ovh-values
+  - name: tor-values-ovh
     namespace: tor
     files:
-      - values.yaml=tor-ovh-values.yaml
-  - name: tor-racknerd-values
+      - values.yaml=tor-values-ovh.yaml
+  - name: tor-values-racknerd
     namespace: tor
     files:
-      - values.yaml=tor-racknerd-values.yaml
+      - values.yaml=tor-values-racknerd.yaml
+  - name: tor-values-hetzner
+    namespace: tor
+    files:
+      - values.yaml=tor-values-hetzner.yaml

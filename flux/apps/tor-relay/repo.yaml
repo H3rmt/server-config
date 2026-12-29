@@ -7,4 +7,4 @@ spec:
   interval: 12h
   url: oci://ghcr.io/h3rmt/charts/tor-relay
   ref:
-    tag: 0.0.8
+    tag: 0.1.0

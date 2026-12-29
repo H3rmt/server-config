@@ -11,4 +11,4 @@ spec:
     namespace: flux-system
   valuesFrom:
     - kind: ConfigMap
-      name: tor-racknerd-values
+      name: tor-values-racknerd
