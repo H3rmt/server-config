@@ -26,6 +26,11 @@ spec:
           env:
             - name: TZ
               value: "Europe/Berlin"
+            # Disable Uvicorn request access lines (Open WebUI otherwise captures them itself).
+            - name: UVICORN_ACCESS_LOG
+              value: "false"
+            - name: AUDIT_UVICORN_LOGGER_NAMES
+              value: ""
             - name: WEBUI_URL
               value: "https://chat.ai.h3rmt.dev"
             # model backend: OpenRouter (OpenAI-compatible)

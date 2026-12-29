@@ -1,4 +1,4 @@
-{ config, ... }:
+{ ... }:
 {
   systemd.network = {
     enable = true;
@@ -8,7 +8,11 @@
     };
     networks."10-main-uplink" = {
       matchConfig.Name = "main-uplink";
-      dns = config.custom.nameservers;
+      # home-2's uplink is IPv4-only; avoid relying on unreachable IPv6 DNS.
+      dns = [
+        "1.1.1.1"
+        "9.9.9.9"
+      ];
       address = [
         "192.168.187.12/32"
       ];
