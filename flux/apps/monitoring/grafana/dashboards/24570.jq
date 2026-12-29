@@ -1,8 +1,12 @@
 walk(
   if type == "object" and (.expr? | type) == "string" then
     .expr |= gsub(
-      "(?<metric>tor_relay_[a-zA-Z0-9_:]+)(?![a-zA-Z0-9_:])(?<range>\\[[^]]+\\])?(?!\\{)";
-      "\(.metric){instance=~\"$instance\"}\(.range // "")"
+      "(?<metric>tor_relay_[a-zA-Z0-9_:]+)(?<range>\\[[^]]+\\])?(?<next>[^a-zA-Z0-9_:]|$)";
+      if .next == "{" then
+        "\(.metric)\(.range // "")\(.next)"
+      else
+        "\(.metric){instance=~\"$instance\"}\(.range // "")\(.next)"
+      end
     )
   elif type == "object" and .uid? == "${DS_GRAFANACLOUD-RAJIN4463-PROM}" then
     .uid = "${datasource}"
