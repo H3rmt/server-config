@@ -14,6 +14,10 @@
   networking.firewall = {
     enable = true;
     rejectPackets = true;
+    interfaces."main-uplink".allowedTCPPorts = [
+      8000 # Tor bridge pluggable transport
+      9001 # Tor relay ORPort
+    ];
     trustedInterfaces = [
       "cni0"
     ];

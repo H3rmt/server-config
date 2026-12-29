@@ -5,7 +5,7 @@ walk(
       if .next == "{" then
         "\(.metric)\(.range // "")\(.next)"
       else
-        "\(.metric){instance=~\"$instance\"}\(.range // "")\(.next)"
+        "\(.metric){service=~\"$service\"}\(.range // "")\(.next)"
       end
     )
   elif type == "object" and .uid? == "${DS_GRAFANACLOUD-RAJIN4463-PROM}" then
@@ -40,15 +40,15 @@ walk(
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "definition": "label_values(tor_relay_traffic_bytes, instance)",
+      "definition": "label_values(tor_relay_traffic_bytes, service)",
       "hide": 0,
       "includeAll": true,
       "label": "Relay",
       "multi": true,
-      "name": "instance",
+      "name": "service",
       "options": [],
       "query": {
-        "query": "label_values(tor_relay_traffic_bytes, instance)",
+        "query": "label_values(tor_relay_traffic_bytes, service)",
         "refId": "StandardVariableQuery"
       },
       "refresh": 1,

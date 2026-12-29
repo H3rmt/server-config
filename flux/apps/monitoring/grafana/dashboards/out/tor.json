@@ -140,7 +140,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "rate(tor_relay_traffic_bytes{instance=~\"$instance\"}[15m])",
+          "expr": "rate(tor_relay_traffic_bytes{service=~\"$service\"}[15m])",
           "instant": false,
           "legendFormat": "{{direction}}",
           "queryType": "range",
@@ -208,7 +208,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(tor_relay_traffic_bytes{instance=~\"$instance\"})",
+          "expr": "sum(tor_relay_traffic_bytes{service=~\"$service\"})",
           "instant": false,
           "interval": "",
           "legendFormat": "{{direction}}",
@@ -294,7 +294,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "tor_relay_flag{instance=~\"$instance\"}",
+          "expr": "tor_relay_flag{service=~\"$service\"}",
           "instant": false,
           "legendFormat": "{{type}}",
           "queryType": "range",
@@ -406,7 +406,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(tor_relay_connections{instance=~\"$instance\"}) by (type)",
+          "expr": "sum(tor_relay_connections{service=~\"$service\"}) by (type)",
           "instant": false,
           "legendFormat": "{{type}}",
           "queryType": "range",
@@ -503,7 +503,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_circuits_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_circuits_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "circuits/sec",
           "queryType": "range",
@@ -600,7 +600,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_connections_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_connections_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{state}} - {{direction}} - {{family}}",
           "queryType": "range",
@@ -697,7 +697,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_streams_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_streams_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{type}}",
           "queryType": "range",
@@ -798,7 +798,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_dos_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_dos_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{type}}",
           "queryType": "range",
@@ -895,7 +895,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_load_onionskins_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_load_onionskins_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{action}} - {{type}}",
           "queryType": "range",
@@ -1000,7 +1000,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_load_global_rate_limit_reached_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_load_global_rate_limit_reached_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{side}}",
           "queryType": "range",
@@ -1097,7 +1097,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_load_socket_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_load_socket_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "socket exhaustion",
           "queryType": "range",
@@ -1194,7 +1194,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_load_tcp_exhaustion_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_load_tcp_exhaustion_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "tcp exhaustion",
           "queryType": "range",
@@ -1291,7 +1291,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_load_oom_bytes_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_load_oom_bytes_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{subsys}}",
           "queryType": "range",
@@ -1388,7 +1388,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_exit_dns_error_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_exit_dns_error_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{reason}}",
           "queryType": "range",
@@ -1485,7 +1485,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(tor_relay_congestion_control_total{instance=~\"$instance\"}[5m])",
+          "expr": "rate(tor_relay_congestion_control_total{service=~\"$service\"}[5m])",
           "instant": false,
           "legendFormat": "{{state}} - {{action}}",
           "queryType": "range",
@@ -1532,15 +1532,15 @@
           "type": "prometheus",
           "uid": "${datasource}"
         },
-        "definition": "label_values(tor_relay_traffic_bytes, instance)",
+        "definition": "label_values(tor_relay_traffic_bytes, service)",
         "hide": 0,
         "includeAll": true,
         "label": "Relay",
         "multi": true,
-        "name": "instance",
+        "name": "service",
         "options": [],
         "query": {
-          "query": "label_values(tor_relay_traffic_bytes, instance)",
+          "query": "label_values(tor_relay_traffic_bytes, service)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,
