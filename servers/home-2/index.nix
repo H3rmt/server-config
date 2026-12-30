@@ -70,7 +70,9 @@ in
     serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
       "--flannel-iface=wg-mesh"
-      "--node-ip=${config.custom.server."home-2".wireguard-mesh-ip}"
+      "--node-ip=${config.custom.server."home-2".wireguard-mesh-ip},${
+        config.custom.server."home-2".wireguard-mesh-ipv6
+      }"
     ];
   };
 

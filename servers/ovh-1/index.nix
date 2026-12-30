@@ -74,14 +74,13 @@
     extraFlags = [
       "--flannel-backend=vxlan"
       "--flannel-iface=wg-mesh"
-      "--node-ip=${config.custom.server."ovh-1".wireguard-mesh-ip}"
+      "--node-ip=${config.custom.server."ovh-1".wireguard-mesh-ip},${
+        config.custom.server."ovh-1".wireguard-mesh-ipv6
+      }"
       "--disable=traefik"
-      # IPv6 pod/service networking is disabled; host-level IPv6 remains enabled.
-      # "--flannel-ipv6-masq"
-      # "--cluster-cidr=10.42.0.0/16,fd42:42::/56"
-      # "--service-cidr=10.43.0.0/16,fd42:43::/112"
-      "--cluster-cidr=10.42.0.0/16"
-      "--service-cidr=10.43.0.0/16"
+      # Keep these dual-stack cluster/service CIDRs identical on every server.
+      "--cluster-cidr=10.42.0.0/16,fd42:42::/56"
+      "--service-cidr=10.43.0.0/16,fd42:43::/112"
       "--tls-san=k3s.h3rmt.dev"
       "--node-external-ip=${config.custom.server."ovh-1".public-ip-v4},${
         config.custom.server."ovh-1".public-ip-v6

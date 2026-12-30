@@ -37,7 +37,9 @@
     serverAddr = "https://k3s.h3rmt.dev:6443";
     extraFlags = [
       "--flannel-iface=wg-mesh"
-      "--node-ip=${config.custom.server."racknerd-1".wireguard-mesh-ip}"
+      "--node-ip=${config.custom.server."racknerd-1".wireguard-mesh-ip},${
+        config.custom.server."racknerd-1".wireguard-mesh-ipv6
+      }"
       "--node-external-ip=${config.custom.server."racknerd-1".public-ip-v4}"
     ];
   };
