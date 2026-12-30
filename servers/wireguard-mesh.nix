@@ -23,7 +23,10 @@ in
         _: peer:
         {
           PublicKey = peer.wireguard-mesh-public-key;
-          AllowedIPs = [ "${peer.wireguard-mesh-ip}/32" ];
+          AllowedIPs = [
+            "${peer.wireguard-mesh-ip}/32"
+            "${peer.wireguard-mesh-ipv6}/128"
+          ];
           PersistentKeepalive = 120;
         }
         // lib.optionalAttrs (peer.wireguard-mesh-endpoint != null) {
@@ -33,7 +36,10 @@ in
     };
     networks."30-wg-mesh" = {
       matchConfig.Name = "wg-mesh";
-      address = [ "${local.wireguard-mesh-ip}/24" ];
+      address = [
+        "${local.wireguard-mesh-ip}/24"
+        "${local.wireguard-mesh-ipv6}/128"
+      ];
       linkConfig.RequiredForOnline = "no";
     };
   };

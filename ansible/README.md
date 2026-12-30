@@ -172,15 +172,16 @@ ESPHome integration using the Pi's LAN address and configured TCP port.
 ## Raspberry Pi WireGuard mesh
 
 The Pi role installs `wireguard-tools`, generates a persistent private key on
-the Pi, configures `wg-mesh` at `10.41.0.5/24`, and starts it with
-`wg-quick@wg-mesh`. The private key stays on the Pi. The playbook prints the
-corresponding public key; replace the empty `wireguard-mesh-public-key` for the
-already-reserved `raspi` entry in `custom.server` in `servers/config.nix` so the
-NixOS mesh nodes accept the Pi:
+the Pi, configures `wg-mesh` at `10.41.0.5/24` and `fd10::5/128`, and starts it
+with `wg-quick@wg-mesh`. The private
+key stays on the Pi. The playbook prints the corresponding public key; use it
+for the `raspi` entry in `custom.server` in `servers/config.nix` so the NixOS
+mesh nodes accept the Pi:
 
 ```nix
 "raspi" = {
   wireguard-mesh-ip = "10.41.0.5";
+  wireguard-mesh-ipv6 = "fd10::5";
   wireguard-mesh-public-key = "<public key printed by Ansible>";
   wireguard-mesh-endpoint = null;
 };
@@ -201,9 +202,9 @@ ansible-playbook -i ansible/inventory/hosts.yml ansible/full.yml --limit 192.168
 ```
 
 Once the peer key is deployed, verify the tunnel with `wg show wg-mesh` on the
-Pi and test `ping 10.41.0.1` (and the other reachable peer addresses). The
-WireGuard IP is statically assigned; WireGuard does not use DHCP to allocate
-mesh addresses.
+Pi and test `ping 10.41.0.1` and `ping -6 fd10::1` (and the other
+reachable peer addresses). The WireGuard IPs are statically assigned;
+WireGuard does not use DHCP to allocate mesh addresses.
 
 Reapply the Pi play after changing the Bluetooth configuration:
 
