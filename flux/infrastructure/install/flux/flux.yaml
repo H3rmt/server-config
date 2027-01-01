@@ -7,7 +7,8 @@ spec:
   interval: 12h
   url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator
   ref:
-    tag: 0.61.0
+    tag: 0.66.0
+    digest: sha256:6c2c788fa3fc876471d3e34b742e198d39683375c1a1a4c4a2ce46ff62147dd6
 
 ---
 
