@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: searxng
-          image: ghcr.io/searxng/searxng:2026.12.3-44427d4a8
+          image: ghcr.io/searxng/searxng:2026.12.3-44427d4a8@sha256:86536739a79dcc0dfd2d5be129b241333ed0a3134cf393959957ab4f3b3c065d
           ports:
             - name: http
               containerPort: 8080

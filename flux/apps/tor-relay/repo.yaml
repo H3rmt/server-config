@@ -8,3 +8,4 @@ spec:
   url: oci://ghcr.io/h3rmt/charts/tor-relay
   ref:
     tag: 0.1.0
+    digest: sha256:96f7f3e84eb633d160f57e4023e748d26f498451066a3c508b07968d1da5442b
